@@ -1,6 +1,7 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/ackness/covel/v0.0.54/packages/shared/schemas/world-manifest.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/ackness/covel/main/packages/shared/schemas/world-manifest.schema.json
+schemaVersion: 2
 name: Lantern Island
-version: 1.2.0
+version: 2.0.0
 summary: A compact bilingual coastal mystery, using only built-in storytelling plugins.
 defaultLocale: en-US
 tags:
