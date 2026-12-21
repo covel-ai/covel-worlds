@@ -23,7 +23,7 @@ function source(files) {
   });
   return { tree, blobs, read: async (file) => blobs.get(file.sha) };
 }
-const worldSource = () => source({ "world.yaml": manifest, "WORLD.md": "# Lore", "README.md": "# Read me", "world.zh-CN.yaml": "name: 灯塔岛\nsummary: 海岛谜案" });
+const worldSource = () => source({ "world.yaml": manifest, "WORLD.md": "# Lore", "README.md": "# Read me", "locales/zh-CN/world.yaml": "name: 灯塔岛\nsummary: 海岛谜案" });
 const now = new Date("2026-10-29T00:00:00Z");
 
 test("official local worlds come from manifests with honest unknown metrics and compatibility", async () => {
@@ -83,7 +83,7 @@ test("invalid YAML/aliases/inline locales cannot become display metadata", () =>
 });
 
 test("invalid translation degrades that locale, while an API error aborts publication", async () => {
-  const files = source({ "world.yaml": manifest, "WORLD.md": "Lore", "world.zh-CN.yaml": "name: [" });
+  const files = source({ "world.yaml": manifest, "WORLD.md": "Lore", "locales/zh-CN/world.yaml": "name: [" });
   const result = await extractWorlds({ repo: metadata(), ...files, config, discovery: "topic" });
   assert.equal(result.entries[0].status, "indexed");
   assert.deepEqual(result.entries[0].translations, {});

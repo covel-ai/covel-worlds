@@ -9,8 +9,7 @@ const root = path.resolve(
 );
 const WORLD_ID = /^[a-z][a-z0-9-]{0,63}$/;
 const LOCALE_TAG = /^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?$/;
-const WORLD_MANIFEST_LOCALE = /^world\.([^/]+)\.yaml$/;
-const WORLD_LORE_LOCALE = /^WORLD\.([^/]+)\.md$/;
+const LEGACY_LOCALE_FILE = /^(?:world\.[^/]+\.yaml|WORLD\.[^/]+\.md)$/;
 const ids = new Set();
 
 for (const folder of await readdir(root)) {
@@ -18,7 +17,9 @@ for (const folder of await readdir(root)) {
   const manifest = parse(
     await readFile(path.join(directory, "world.yaml"), "utf8"),
   );
-  for (const obsolete of ["schemaVersion", "supportedLocales", "pluginPolicy"]) {
+  if (manifest.schemaVersion !== 2)
+    throw new Error(`${folder}: world.yaml must declare schemaVersion: 2`);
+  for (const obsolete of ["supportedLocales", "pluginPolicy", "worldData"]) {
     if (obsolete in manifest)
       throw new Error(`${folder}: obsolete world.yaml field "${obsolete}"`);
   }
@@ -38,8 +39,8 @@ for (const folder of await readdir(root)) {
   )
     throw new Error(`${folder}: invalid defaultLocale`);
 
-  // One language per file: main files hold defaultLocale text, and additional
-  // editions are discovered from sibling `world.<locale>.yaml` / `WORLD.<locale>.md`.
+  // One language per file: root files hold defaultLocale text, and additional
+  // editions live under `locales/<locale>/`.
   for (const key of ["name", "summary"])
     if (typeof manifest[key] !== "string" || !manifest[key].trim())
       throw new Error(`${folder}: ${key} must be ${manifest.defaultLocale} text`);
@@ -47,26 +48,11 @@ for (const folder of await readdir(root)) {
   for (const file of ["WORLD.md", "LICENSE", "README.md"])
     await readFile(path.join(directory, file), "utf8");
 
-  const locales = new Set();
   for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (!entry.isFile()) continue;
-    const match =
-      WORLD_MANIFEST_LOCALE.exec(entry.name) ??
-      WORLD_LORE_LOCALE.exec(entry.name);
-    if (!match) continue;
-    const locale = match[1];
-    if (!LOCALE_TAG.test(locale) || locale === manifest.defaultLocale)
-      throw new Error(`${folder}: invalid edition filename ${entry.name}`);
-    locales.add(locale);
-  }
-  for (const locale of locales) {
-    await readFile(path.join(directory, `WORLD.${locale}.md`), "utf8");
-    const translation = parse(
-      await readFile(path.join(directory, `world.${locale}.yaml`), "utf8"),
-    );
-    for (const key of ["name", "summary"])
-      if (typeof translation?.[key] !== "string" || !translation[key].trim())
-        throw new Error(`${folder}: world.${locale}.yaml lacks ${key}`);
+    if (entry.isFile() && LEGACY_LOCALE_FILE.test(entry.name))
+      throw new Error(
+        `${folder}: move legacy sibling edition ${entry.name} under locales/<locale>/`,
+      );
   }
 
   const verifyPath = async (relative) => {
@@ -90,14 +76,64 @@ for (const folder of await readdir(root)) {
     return current;
   };
 
-  if (manifest.worldData) {
-    const descriptor = parse(
-      await readFile(await verifyPath(manifest.worldData), "utf8"),
+  const verifyTree = async (relativeDir) => {
+    let entries;
+    try {
+      entries = await readdir(await verifyPath(relativeDir), {
+        withFileTypes: true,
+      });
+    } catch (error) {
+      if (error?.code === "ENOENT") return;
+      throw error;
+    }
+    for (const entry of entries) {
+      const child = `${relativeDir}/${entry.name}`;
+      if (entry.isSymbolicLink())
+        throw new Error(`${folder}: linked file ${child} is not portable`);
+      if (entry.isDirectory()) await verifyTree(child);
+      else await verifyPath(child);
+    }
+  };
+
+  for (const dir of ["content", "hidden"]) await verifyTree(dir);
+
+  try {
+    const assetsDir = await verifyPath("assets");
+    const assetManifestPath = path.join(assetsDir, "manifest.yaml");
+    const assetManifest = parse(await readFile(assetManifestPath, "utf8"));
+    if (!Array.isArray(assetManifest?.assets))
+      throw new Error(`${folder}: assets/manifest.yaml must declare assets[]`);
+    for (const asset of assetManifest.assets) await verifyPath(asset?.path);
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+
+  let localeDirs = [];
+  try {
+    localeDirs = await readdir(await verifyPath("locales"), {
+      withFileTypes: true,
+    });
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+  for (const entry of localeDirs) {
+    if (!entry.isDirectory())
+      throw new Error(`${folder}: unexpected file in locales/: ${entry.name}`);
+    const locale = entry.name;
+    if (!LOCALE_TAG.test(locale) || locale === manifest.defaultLocale)
+      throw new Error(`${folder}: invalid locale directory locales/${locale}`);
+    await readFile(
+      await verifyPath(`locales/${locale}/WORLD.md`),
+      "utf8",
     );
-    if ("schemaVersion" in descriptor)
-      throw new Error(`${folder}: obsolete descriptor field "schemaVersion"`);
-    for (const source of Object.values(descriptor.sources ?? {}))
-      await verifyPath(source.path);
+    const translation = parse(
+      await readFile(await verifyPath(`locales/${locale}/world.yaml`), "utf8"),
+    );
+    for (const key of ["name", "summary"])
+      if (typeof translation?.[key] !== "string" || !translation[key].trim())
+        throw new Error(`${folder}: locales/${locale}/world.yaml lacks ${key}`);
+    for (const dir of ["content", "hidden"])
+      await verifyTree(`locales/${locale}/${dir}`);
   }
 }
 

@@ -1,0 +1,7 @@
+- contract: world.lorebook@1
+  key: closing-bell
+  order: 0
+  value:
+    id: closing-bell
+    strategy: constant
+    content: The market closes at the thirteenth bell. Unclaimed promises become brass tokens.
