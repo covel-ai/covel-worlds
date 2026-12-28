@@ -1,0 +1,18 @@
+{
+  "parts": [
+    "First light",
+    "Sunrise",
+    "Late morning",
+    "Noon",
+    "High sun",
+    "Midafternoon",
+    "Long shadows",
+    "Sundown",
+    "Violet hour",
+    "Lamplight",
+    "Night watch",
+    "Last call",
+    "Closure"
+  ],
+  "turnsPerPart": 3
+}

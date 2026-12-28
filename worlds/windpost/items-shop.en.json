@@ -1,0 +1,14 @@
+[
+  {
+    "id": "flask",
+    "name": "Fuel flask",
+    "price": 3,
+    "about": "Two units. Use at the flight desk."
+  },
+  {
+    "id": "patch",
+    "name": "Wing patch",
+    "price": 3,
+    "about": "Restore one point without losing a shift."
+  }
+]

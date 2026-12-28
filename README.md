@@ -8,10 +8,11 @@ Official world examples and an automatically collected community directory for [
 
 ## Install
 
-In Covel, open **Settings → Packs**, paste `covel-ai/covel-worlds#worlds/lantern-island` (or query the live catalog API `https://api.covel.cc/v1/catalog?kind=worlds&status=indexed&limit=100`), preview the package, and confirm installation—or run from the CLI:
+In Covel, open **Settings → Install packs**, paste `covel-ai/covel-worlds#worlds/windpost` (or query the live catalog API `https://api.covel.cc/v1/catalog?kind=worlds&status=indexed&limit=100`), preview the package, and confirm installation—or run from the CLI:
 
 ```sh
-node cli/pack.ts install covel-ai/covel-worlds --subpath worlds/lantern-island
+node cli/pack.ts install covel-ai/covel-worlds --subpath worlds/windpost
+node cli/pack.ts list
 ```
 
 You can also install from the live catalog API (`--entry <id-or-key>`) or import a ZIP containing `world.json` at its root (`<world-id>.zip`). Worlds contain story content, settings, and optional theme/media assets; any external plugins require explicit consent before running. Read [publishing and updates](docs/publishing.md).
@@ -24,7 +25,14 @@ Add **`covel-world` or `covel-worlds`** to the Topics in your public repository'
 
 Repositories without valid `world.json` metadata remain visible as pending entries. Archived repositories are filterable. Removing both topics removes a community repository unless it is a migration seed. Public visibility and moderation rules always apply.
 
-The included examples are [Lantern Island](worlds/lantern-island/) and [Clockwork Market](worlds/clockwork-market/). Their manifests are the source of display metadata.
+| World | First decision | More to discover |
+| --- | --- | --- |
+| [Windpost](worlds/windpost/README.md) | Choose a plane and load mail for five peaks before a storm. | Seven letters, optional rescue flights, four illustrated destinations and eight endings. |
+| [Seven Minutes on Air](worlds/aircheck/README.md) | Choose a frequency and decide whose call gets a minute of airtime. | Two shifts, eighteen call transcripts, four playable sound clues and nine sign-offs. |
+
+Both games have fixed openings and can be finished using the action buttons without a model. After installing, review each plugin under **Settings → Permissions**. Covel `0.1.0-rc1` recognizes the root plugin and runs the core game. A client with bundle support discovers three further crew plugins per world. Separate library add-ons are optional. Confirm each download and its execution permissions independently.
+
+The older example worlds have been retired. Keep their files for existing saves.
 
 ## Contribute
 

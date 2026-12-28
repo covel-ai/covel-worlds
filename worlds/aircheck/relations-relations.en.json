@@ -1,0 +1,9 @@
+[
+  {
+    "from": "host",
+    "to": "producer",
+    "label": "Night shift",
+    "attitude": "ally",
+    "mutual": true
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "from": "host",
+    "to": "producer",
+    "label": "同值夜班",
+    "attitude": "ally",
+    "mutual": true
+  }
+]

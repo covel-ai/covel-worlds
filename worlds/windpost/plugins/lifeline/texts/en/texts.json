@@ -1,0 +1,19 @@
+{
+  "title": "Jump Seat · {saved}/2 home",
+  "rule": "You can carry one person at a time. Leave a cargo slot free. Each safe arrival earns two stamps.",
+  "pilot": "Pilot",
+  "rig": "Niko",
+  "intern": "Jo",
+  "route_rig": "Bell Quarry → Kite Mill",
+  "route_intern": "Eye Station → Roost",
+  "home": "Home safe",
+  "rescued": "Flew home together",
+  "board": "Offer {name} the jump seat",
+  "no_room": "A passenger needs a free slot and an open airfield. Check the current stop and cargo.",
+  "call_rig": "A rigger dangles a pair of steel boots over the edge of the runway. “My shift at the mill started yesterday.” Check Jump Seat if you have room.",
+  "call_intern": "An apprentice has packed everything she owns into a biscuit tin. Her aunt is waiting at Roost. Open Jump Seat to take her home.",
+  "riding_rig": "Niko has buckled in for Kite Mill.",
+  "riding_intern": "Jo is holding the tin on her lap all the way to Roost.",
+  "arrived_rig": "Niko drops onto the mill roof and ties the loose sail before anyone can say welcome. The great wheel turns again.",
+  "arrived_intern": "Jo’s aunt opens the biscuit tin. It is full of carefully labeled stars, each drawn on a square of black paper."
+}

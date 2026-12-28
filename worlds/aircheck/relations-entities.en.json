@@ -1,0 +1,13 @@
+[
+  {
+    "id": "host",
+    "name": "Night host",
+    "kind": "person"
+  },
+  {
+    "id": "producer",
+    "name": "Kit",
+    "about": "Your producer. Twice awarded for stories she decided to hold.",
+    "kind": "person"
+  }
+]

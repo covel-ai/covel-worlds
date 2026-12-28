@@ -1,0 +1,42 @@
+[
+  {
+    "id": "roost",
+    "name": "Roost Airpost",
+    "about": "A red windsock flies over an otherwise empty hangar. Every house on the mountain has left a kettle here so no pilot ever returns to a cold stove.",
+    "image": {
+      "image": "cover.webp"
+    }
+  },
+  {
+    "id": "glass",
+    "name": "Glass Orchard",
+    "about": "The last living citrus trees grow on a sunlit spur, under panes salvaged from old airships. Their blossom tells the town when water will freeze.",
+    "image": {
+      "image": "glass.webp"
+    }
+  },
+  {
+    "id": "bells",
+    "name": "Bell Quarry",
+    "about": "The quarry cuts warning bells out of ancient lift counterweights. In a whiteout, their overlapping echoes replace runway lights.",
+    "image": {
+      "image": "bells.webp"
+    }
+  },
+  {
+    "id": "loom",
+    "name": "Kite Mill",
+    "about": "The mills weave sails and emergency kites. A length of red cloth on a roof means somebody there is waiting for news.",
+    "image": {
+      "image": "loom.webp"
+    }
+  },
+  {
+    "id": "eye",
+    "name": "Eye Station",
+    "about": "A copper dome sits above the storm. Mirrors relay the cloud map to the valley, but only a signed strip of paper can close the postal line.",
+    "image": {
+      "image": "eye.webp"
+    }
+  }
+]

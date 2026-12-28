@@ -1,0 +1,45 @@
+[
+  {
+    "id": "cans",
+    "name": "Studio headphones",
+    "slot": "monitor",
+    "about": "Reveals acoustic details on every received call.",
+    "equipped": true,
+    "droppable": false
+  },
+  {
+    "id": "meter",
+    "name": "Timecode meter",
+    "slot": "monitor",
+    "about": "Checks whether a tape predates tonight’s blackout.",
+    "droppable": false
+  },
+  {
+    "id": "lamp",
+    "name": "Cue lamp",
+    "slot": "bench",
+    "about": "Correct bulletins reach one extra neighborhood.",
+    "equipped": true,
+    "droppable": false
+  },
+  {
+    "id": "razor",
+    "name": "Editing blade",
+    "slot": "bench",
+    "about": "One free anonymous edit per shift. Replaces the cue lamp.",
+    "droppable": false
+  },
+  {
+    "id": "leader",
+    "name": "Blank leader",
+    "count": 1,
+    "droppable": false,
+    "about": "Use this to mask a caller’s name."
+  },
+  {
+    "id": "offcut",
+    "name": "Tape offcut",
+    "count": 2,
+    "about": "Two offcuts make a blank leader in Field Workshop."
+  }
+]

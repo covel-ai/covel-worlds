@@ -1,0 +1,11 @@
+{
+  "title": "Seven-Second Delay",
+  "intro": "A single loop of tape buys seven seconds. Arm the delay, then select the delay option at the console to protect a caller without using leader.",
+  "used": "The loop is spent. The editing bench still works.",
+  "cut": "Kit dips the fader for half a syllable. No name makes it past the transmitter.",
+  "on": "Delay armed. Only masking a name with the delay consumes it.",
+  "off": "The spare loop is back on its hook.",
+  "arm": "Arm the delay",
+  "cancel": "Disarm",
+  "refresh": "Check the delay indicator before switching."
+}

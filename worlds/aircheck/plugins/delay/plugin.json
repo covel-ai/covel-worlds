@@ -1,0 +1,27 @@
+{
+  "id": "aircheck.delay",
+  "version": "1.0.0",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "gameplay",
+    "aircheck"
+  ],
+  "title": {
+    "en": "Seven-Second Delay",
+    "zh": "七秒延时器"
+  },
+  "summary": {
+    "en": "Arm a single-use delay to remove the next protected name without spending a leader or switching tools.",
+    "zh": "预先开启一次性延时器，消去下一次播报里的受保护姓名，不耗引带，也无需换装备。"
+  },
+  "category": "gameplay",
+  "uses": [
+    "aircheck-desk@1",
+    "activity@1"
+  ]
+}

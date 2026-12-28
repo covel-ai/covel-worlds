@@ -1,0 +1,33 @@
+{
+  "id": "aircheck.console",
+  "version": "1.0.0",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "gameplay",
+    "aircheck"
+  ],
+  "title": {
+    "en": "Broadcast Console",
+    "zh": "直播控台"
+  },
+  "summary": {
+    "en": "Screen calls, compare two sources and decide what to put on air in the last seven minutes of the shift.",
+    "zh": "在夜班最后七分钟接听电话、比对双重来源，决定播什么、给谁留匿名。"
+  },
+  "category": "gameplay",
+  "uses": [
+    "activity@1",
+    "changes@1",
+    "time@1",
+    "items@1",
+    "scene@1",
+    "relations@1",
+    "aircheck-delay@1",
+    "aircheck-audience@1"
+  ]
+}

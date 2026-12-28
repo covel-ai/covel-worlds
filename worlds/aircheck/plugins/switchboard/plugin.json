@@ -1,0 +1,27 @@
+{
+  "id": "aircheck.switchboard",
+  "version": "1.0.0",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "gameplay",
+    "aircheck"
+  ],
+  "title": {
+    "en": "Switchboard",
+    "zh": "总机接线员"
+  },
+  "summary": {
+    "en": "Ask the producer to screen one extra line off air, even after the clock runs out.",
+    "zh": "每局请导播在后台多听一路，即使倒计时归零仍可使用。"
+  },
+  "category": "gameplay",
+  "uses": [
+    "aircheck-desk@1",
+    "activity@1"
+  ]
+}

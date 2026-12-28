@@ -4,13 +4,9 @@
 
 每个世界需要有效的 `world.json` 以及它引用的同级本地文件（如 `world.<lang>.md`、`lore.<lang>.json`、`plot.<lang>.json`、`items.<lang>.json`、可选封面/角色图与成对的 `theme.json` + `theme.css`）。在 `world.json` 中提供多语言 `title` 与 `summary`、SemVer `version`、`covel` 兼容范围（如 `">=0.1.0-0"`）、`license`，以及 `extends` 或 `main` + `plugins`。世界 ID 默认取自目录名。示例见 `worlds/`。媒体和第三方内容请注明各自许可；官方身份只由目录配置中的仓库名单决定。
 
-不要提交密钥、个人存档或未经证实的宣传性结论。在世界 README 中说明玩法、依赖插件、安装方法与限制。
+核心玩法可以放在世界根目录的 `plugin.json` 和 `index.ts` 中。支持随包多插件的客户端还会读取 `plugins/<目录名>/`。各插件要有自己的 ID、翻译与入口，子目录不要再带另一个世界。请在包内 README 说明玩法、可选下载和限制。不要提交密钥、个人存档或未经证实的宣传性结论。
 
-发布前，在目标 Covel 0.1+ 仓库中运行校验：
-
-```sh
-node /path/to/covel/cli/pack.ts check <世界目录> --packs <父目录> --games :memory:
-```
+纯数据包可在 Covel 目录运行 `node cli/pack.ts check <世界目录> --packs <父目录> --games :memory:`。若有代码，请改用临时存档文件，审查后逐个运行 `node cli/pack.ts trust <id>`，并在校验时使用相同的 `--packs` 和 `--games` 参数。对本仓库内已审查的示例可运行 `COVEL_DIR=/path/to/covel npm run check:covel`，仅在本次测试的临时档案中授权。
 
 目录收录不代表安全或兼容认证。参见[发布说明](docs/publishing.md)。
 

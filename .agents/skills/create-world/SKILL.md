@@ -5,7 +5,7 @@ description: Create or update a Covel 0.1+ world pack (`world.json`) in covel-wo
 
 # Create a Covel world
 
-Build the requested world under `worlds/<id>/` (lowercase ASCII slug matching `/^[a-z0-9][a-z0-9_-]{0,63}$/`). Inspect `worlds/lantern-island/` for a minimal bilingual world and `worlds/clockwork-market/` for a world with localized `official.lore` entries. Keep Covel's `docs/authors.md` as the single source of truth for official plugins, settings fields, visibility, secrets, and localization.
+Build the requested world under `worlds/<id>/` (lowercase ASCII slug matching `/^[a-z0-9][a-z0-9_-]{0,63}$/`). Inspect `worlds/windpost/` for cargo and route mechanics and `worlds/aircheck/` for branching evidence and accessible local sound clips. Keep Covel's `docs/authors.md` as the single source of truth for official plugins, settings fields, visibility, secrets, and localization.
 
 ## 1. Layout
 
@@ -18,6 +18,9 @@ worlds/<id>/
 ├── lore.zh.json
 ├── theme.json         # optional paired theme pack (requires theme.css)
 ├── theme.css
+├── plugin.json        # optional root game plugin with index.ts and texts/
+├── plugins/<name>/    # additional independent plugins on bundle-aware clients
+├── README.zh-CN.md
 ├── README.md
 └── LICENSE
 ```
@@ -37,12 +40,7 @@ npm test
 COVEL_DIR=/path/to/covel npm run check:covel
 ```
 
-And play one trial turn with fixed answers in each language (using `--games :memory:` so user saves are untouched):
-
-```sh
-node /path/to/covel/cli/play.ts --demo --new --world worlds/<id> --packs worlds --games :memory: --language en
-node /path/to/covel/cli/play.ts --demo --new --world worlds/<id> --packs worlds --games :memory: --language zh
-```
+Review the examples before running the sandbox check. It uses a disposable profile for trust. For manual play, use a fresh temporary games database, inspect each discovered plugin, then trust it in that profile with the same `--packs` and `--games` flags as the play command. Test both languages. Verify that optional external sources stay offline until the player confirms the download. See [publishing](../../../docs/publishing.md) for root-only client semantics.
 
 ## 3. Publish
 

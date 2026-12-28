@@ -58,11 +58,12 @@ test("worlds use the shared local UI: translated search, source tabs, details an
   await expect(page.getByText("No matching packages", { exact: true })).toBeVisible();
   await page.getByRole("tab", { name: "All sources", exact: true }).click();
   const search = page.getByRole("textbox", { name: /Search by/ });
-  await search.fill("灯塔");
+  await search.fill("风暴");
   await expect(page.locator(".package-row")).toHaveCount(1);
   await expect(page).toHaveURL(/q=/);
   await page.getByRole("button", { name: "切换为中文", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+  await expect(page.locator(".package-name button")).toHaveText("风暴邮路");
   await page.locator(".package-name button").click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByRole("dialog").getByText(/连接共享服务后/)).toBeVisible();

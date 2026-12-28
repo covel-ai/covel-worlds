@@ -1,0 +1,16 @@
+{
+  "title": "Wind Reader · {count} charts",
+  "tip": "Pin a chart for the next flight. It prevents all hull damage and saves one fuel, down to a minimum cost of one. Ground service never consumes a chart.",
+  "on": "Chart pinned. The flight desk already shows the lower cost. Remove the chart before departure to save it.",
+  "blue": "Clear · base cost",
+  "gust": "Headwind · +1 fuel",
+  "squall": "Hail · 1 damage",
+  "fog": "Fog · high or long legs cost +1 fuel and 1 hull",
+  "now": "Now",
+  "later": "+{count} shifts",
+  "pin": "Pin a lift chart",
+  "cancel": "Save the chart",
+  "pinned": "The wind reader has marked an updraft on the edge of your map. Your next flight is protected.",
+  "unpinned": "The chart goes back into its waxed folder.",
+  "refresh": "Check the current forecast again."
+}

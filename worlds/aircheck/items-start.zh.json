@@ -1,0 +1,45 @@
+[
+  {
+    "id": "cans",
+    "name": "监听耳机",
+    "slot": "监听",
+    "about": "为每段已接来电补充声音细节。",
+    "equipped": true,
+    "droppable": false
+  },
+  {
+    "id": "meter",
+    "name": "时码表",
+    "slot": "监听",
+    "about": "显示录音是否早于今晚停电。",
+    "droppable": false
+  },
+  {
+    "id": "lamp",
+    "name": "提示灯",
+    "slot": "台面",
+    "about": "正确播报能多覆盖一个街区。",
+    "equipped": true,
+    "droppable": false
+  },
+  {
+    "id": "razor",
+    "name": "剪辑刀片",
+    "slot": "台面",
+    "about": "每局一次免费手动消音。占用提示灯的位置。",
+    "droppable": false
+  },
+  {
+    "id": "leader",
+    "name": "空白引带",
+    "count": 1,
+    "droppable": false,
+    "about": "用于隐藏线人的姓名。"
+  },
+  {
+    "id": "offcut",
+    "name": "废带片",
+    "count": 2,
+    "about": "随行工坊可把两片废带拼成一段引带。"
+  }
+]

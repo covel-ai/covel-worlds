@@ -1,0 +1,66 @@
+[
+  {
+    "id": "first-receipt",
+    "if": {
+      "mailSigned": {
+        "min": 1
+      }
+    },
+    "quest": "越冬航线",
+    "goal": "送到第一件邮件",
+    "giver": "欧姨",
+    "stage": "第一份回执"
+  },
+  {
+    "id": "save-route",
+    "after": [
+      "first-receipt"
+    ],
+    "if": {
+      "mailTimely": {
+        "min": 3
+      }
+    },
+    "quest": "越冬航线",
+    "goal": "拿到三份准时回执",
+    "reward": "一张机翼补片",
+    "rewards": [
+      {
+        "item": "patch",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "crossings",
+    "if": {
+      "skyStations": {
+        "min": 4
+      }
+    },
+    "quest": "风的另一边",
+    "goal": "在四座外站各落地一次",
+    "tell": "欧姨在无线电前记下了每一次着陆，留出一格给最后一枚邮戳。"
+  },
+  {
+    "id": "all-seven",
+    "after": [
+      "save-route"
+    ],
+    "if": {
+      "mailTimely": {
+        "min": 7
+      }
+    },
+    "quest": "越冬航线",
+    "goal": "七件邮件全部准时送达",
+    "deadline": {
+      "if": {
+        "elapsed": {
+          "min": 13
+        }
+      },
+      "label": "封航前"
+    }
+  }
+]

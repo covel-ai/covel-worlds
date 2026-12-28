@@ -1,0 +1,27 @@
+{
+  "id": "windpost.forecast",
+  "version": "1.0.0",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "gameplay",
+    "windpost"
+  ],
+  "title": {
+    "en": "Wind Reader",
+    "zh": "读风员"
+  },
+  "summary": {
+    "en": "Inspect the next three shifts and spend two lift charts to save fuel and avoid hail.",
+    "zh": "查看未来三个时段的天气，用两张借风图节省油量、避开冰雹。"
+  },
+  "category": "gameplay",
+  "uses": [
+    "windpost-deck@1",
+    "activity@1"
+  ]
+}

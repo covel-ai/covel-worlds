@@ -1,0 +1,22 @@
+{
+  "title": "Listener Network · {count} blocks reached",
+  "tip": "After each of the first two verified reports, keep your promise to the callers and a volunteer will offer help. Assign them before the next bulletin. Reach two blocks and verify all three reports for a special sign-off.",
+  "closed": "The phone tree has closed for the night.",
+  "lost": "A listener asks you to strike their number off the rota.",
+  "lucky": "“We heard you, but we need another source before we knock on doors.”",
+  "false": "Two volunteers turn back to correct the news.",
+  "held": "The line stays open in case you change your mind.",
+  "call_bus": "A mechanic offers to cycle behind the shuttle with a light.",
+  "call_passes": "The baker saves the first hot loaf for the phone crew.",
+  "call_blackout": "The neighborhood theater offers its rehearsal archive for comparison.",
+  "call_books": "The librarian borrows a basket and starts collecting spent batteries.",
+  "call_names": "A typesetter volunteers to copy the notes in large print.",
+  "call_voices": "Two streets start a call-and-response through their windows.",
+  "offer": "A volunteer is waiting. Open Listener Network before your next broadcast.",
+  "gone": "This volunteer’s shift has ended.",
+  "sent_relay": "You hear a bicycle bell fading as your message heads down another street.",
+  "sent_supply": "The printer trades a strip of unused leader for a place by the radio.",
+  "slot": "Slot {number}",
+  "relay": "Relay the verified report",
+  "supply": "Fetch a blank leader"
+}

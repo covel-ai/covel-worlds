@@ -1,0 +1,49 @@
+[
+  {
+    "id": "on-air",
+    "if": {
+      "radioReports": {
+        "min": 1
+      }
+    },
+    "quest": "The night service",
+    "goal": "Put a bulletin on air",
+    "giver": "Kit"
+  },
+  {
+    "id": "verify",
+    "if": {
+      "radioProof": {
+        "min": 2
+      }
+    },
+    "quest": "Second source",
+    "goal": "Verify two stories with independent evidence"
+  },
+  {
+    "id": "privacy",
+    "if": {
+      "radioRounds": {
+        "min": 3
+      },
+      "radioLeaks": {
+        "max": 0
+      },
+      "radioReports": {
+        "min": 1
+      }
+    },
+    "quest": "Keep your word",
+    "goal": "Broadcast without exposing a private caller"
+  },
+  {
+    "id": "after",
+    "if": {
+      "radioRounds": {
+        "min": 3
+      }
+    },
+    "stage": "The day shift",
+    "tell": "The morning crew is here. Leave the microphones off and let the night host read the aircheck."
+  }
+]

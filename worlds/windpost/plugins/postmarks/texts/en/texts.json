@@ -1,0 +1,17 @@
+{
+  "title": "Postmark Album · {count}/4",
+  "tip": "The first landing at each outpost leaves a line of type. Complete the old promise for one fuel flask.",
+  "promise": "The pilots’ promise",
+  "full": "A small brass key slips out of the binding. It opens a locker marked “For the journey back.” A full fuel flask waits inside.",
+  "stamp": "{name} impression · “{clue}”",
+  "impression": "Shift {at} · {line}",
+  "blank": "Unstamped",
+  "glass": "Glass Orchard",
+  "bells": "Bell Quarry",
+  "loom": "Kite Mill",
+  "eye": "Eye Station",
+  "line_glass": "If you bring the first seed,",
+  "line_bells": "we will ring the last bell,",
+  "line_loom": "mend the wings that carried you",
+  "line_eye": "and light your way home."
+}

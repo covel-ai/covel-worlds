@@ -1,0 +1,39 @@
+[
+  {
+    "id": "kit",
+    "category": "person",
+    "person": true,
+    "name": "Kit",
+    "about": "Your producer. Twice awarded for stories she decided to hold.",
+    "text": "Kit places a finger across the fader before asking whether the names have been cleared. Every night she takes the same bus home.",
+    "always": true
+  },
+  {
+    "id": "local",
+    "category": "legend",
+    "name": "The second-source rule",
+    "about": "Two copies of the same tape count as one source.",
+    "text": "Listen for a small shared detail that only two people at the scene would know. When checking for a duplicate, compare the pauses as well as the words.",
+    "always": true
+  },
+  {
+    "id": "machine",
+    "category": "item",
+    "name": "The timestamp head",
+    "keys": [
+      "Timecode meter"
+    ],
+    "about": "Switch the monitor to see which clips were recorded earlier.",
+    "text": "A timestamp can date a recording. It cannot prove the reporter is telling the truth."
+  },
+  {
+    "id": "basin",
+    "category": "place",
+    "name": "Mirror Basin",
+    "keys": [
+      "city"
+    ],
+    "about": "A salt-flat town with one paper, two bus lines and a solar mirror field.",
+    "text": "In the dry air the city sounds travel farther than its streetlights. People identify corners by their echoes."
+  }
+]

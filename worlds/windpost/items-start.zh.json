@@ -1,0 +1,26 @@
+[
+  {
+    "id": "stamp",
+    "name": "邮票",
+    "count": 3,
+    "droppable": false,
+    "about": "每站都能用两张邮票加油或检修。"
+  },
+  {
+    "id": "silk",
+    "name": "伞绢",
+    "count": 2,
+    "about": "用于修补、交换或额外委托。"
+  },
+  {
+    "id": "oil",
+    "name": "灯油",
+    "count": 1
+  },
+  {
+    "id": "patch",
+    "name": "机翼补片",
+    "count": 1,
+    "about": "在飞行签派台使用。"
+  }
+]

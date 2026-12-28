@@ -1,0 +1,28 @@
+{
+  "id": "aircheck.relay",
+  "version": "1.0.0",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "gameplay",
+    "aircheck"
+  ],
+  "title": {
+    "en": "Listener Network",
+    "zh": "听众联络网"
+  },
+  "summary": {
+    "en": "Each verified, confidential bulletin earns one volunteer shift. Relay it down the street or bring back editing tape.",
+    "zh": "每条核实且守住匿名承诺的消息，都能换来一班志愿者。让他们走街串巷传话，或送来额外引带。"
+  },
+  "category": "gameplay",
+  "uses": [
+    "aircheck-desk@1",
+    "activity@1",
+    "items@1"
+  ]
+}

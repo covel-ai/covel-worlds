@@ -1,0 +1,66 @@
+[
+  {
+    "id": "first-receipt",
+    "if": {
+      "mailSigned": {
+        "min": 1
+      }
+    },
+    "quest": "The winter route",
+    "goal": "Deliver the first parcel",
+    "giver": "Aunt Orr",
+    "stage": "First signature"
+  },
+  {
+    "id": "save-route",
+    "after": [
+      "first-receipt"
+    ],
+    "if": {
+      "mailTimely": {
+        "min": 3
+      }
+    },
+    "quest": "The winter route",
+    "goal": "Bring in three on-time receipts",
+    "reward": "One wing patch",
+    "rewards": [
+      {
+        "item": "patch",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "crossings",
+    "if": {
+      "skyStations": {
+        "min": 4
+      }
+    },
+    "quest": "Beyond the wind",
+    "goal": "Land at all four outposts",
+    "tell": "Orr has been tracking every landing by radio. She keeps an empty space for the last stamp."
+  },
+  {
+    "id": "all-seven",
+    "after": [
+      "save-route"
+    ],
+    "if": {
+      "mailTimely": {
+        "min": 7
+      }
+    },
+    "quest": "The winter route",
+    "goal": "Deliver every parcel before its deadline",
+    "deadline": {
+      "if": {
+        "elapsed": {
+          "min": 13
+        }
+      },
+      "label": "Before closure"
+    }
+  }
+]

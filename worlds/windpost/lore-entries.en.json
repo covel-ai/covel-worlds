@@ -1,0 +1,127 @@
+[
+  {
+    "id": "sky-roost",
+    "name": "Roost Airpost",
+    "keys": [
+      "Roost Airpost"
+    ],
+    "category": "place",
+    "about": "A red windsock flies over an otherwise empty hangar. Every house on the mountain has left a kettle here so no pilot ever returns to a cold stove.",
+    "text": "A red windsock flies over an otherwise empty hangar. Every house on the mountain has left a kettle here so no pilot ever returns to a cold stove.",
+    "image": {
+      "image": "cover.webp"
+    }
+  },
+  {
+    "id": "roost-clerk",
+    "name": "Aunt Orr",
+    "keys": [
+      "Aunt Orr",
+      "Roost Airpost"
+    ],
+    "category": "person",
+    "person": true,
+    "about": "Postmaster and former stunt flyer. She can tell whose handwriting is on a parcel just by how the string is knotted.",
+    "text": "Postmaster and former stunt flyer. She can tell whose handwriting is on a parcel just by how the string is knotted."
+  },
+  {
+    "id": "sky-glass",
+    "name": "Glass Orchard",
+    "keys": [
+      "Glass Orchard"
+    ],
+    "category": "place",
+    "about": "The last living citrus trees grow on a sunlit spur, under panes salvaged from old airships. Their blossom tells the town when water will freeze.",
+    "text": "The last living citrus trees grow on a sunlit spur, under panes salvaged from old airships. Their blossom tells the town when water will freeze.",
+    "image": {
+      "image": "glass.webp"
+    }
+  },
+  {
+    "id": "glass-clerk",
+    "name": "Lin",
+    "keys": [
+      "Lin",
+      "Glass Orchard"
+    ],
+    "category": "person",
+    "person": true,
+    "about": "A botanist who has been hand-pollinating flowers with the same paintbrush for seventeen winters. She sends oranges downhill in pairs.",
+    "text": "A botanist who has been hand-pollinating flowers with the same paintbrush for seventeen winters. She sends oranges downhill in pairs."
+  },
+  {
+    "id": "sky-bells",
+    "name": "Bell Quarry",
+    "keys": [
+      "Bell Quarry"
+    ],
+    "category": "place",
+    "about": "The quarry cuts warning bells out of ancient lift counterweights. In a whiteout, their overlapping echoes replace runway lights.",
+    "text": "The quarry cuts warning bells out of ancient lift counterweights. In a whiteout, their overlapping echoes replace runway lights.",
+    "image": {
+      "image": "bells.webp"
+    }
+  },
+  {
+    "id": "bells-clerk",
+    "name": "Bo",
+    "keys": [
+      "Bo",
+      "Bell Quarry"
+    ],
+    "category": "person",
+    "person": true,
+    "about": "A bell tuner who feels the vibration through a bare wrist. Talks to pilots by striking a rail, then waits for a reply.",
+    "text": "A bell tuner who feels the vibration through a bare wrist. Talks to pilots by striking a rail, then waits for a reply."
+  },
+  {
+    "id": "sky-loom",
+    "name": "Kite Mill",
+    "keys": [
+      "Kite Mill"
+    ],
+    "category": "place",
+    "about": "The mills weave sails and emergency kites. A length of red cloth on a roof means somebody there is waiting for news.",
+    "text": "The mills weave sails and emergency kites. A length of red cloth on a roof means somebody there is waiting for news.",
+    "image": {
+      "image": "loom.webp"
+    }
+  },
+  {
+    "id": "loom-clerk",
+    "name": "Aster",
+    "keys": [
+      "Aster",
+      "Kite Mill"
+    ],
+    "category": "person",
+    "person": true,
+    "about": "Night weaver and keeper of the workers’ choir. She stores people’s voices on paper rolls and plays them on a foot-powered organ.",
+    "text": "Night weaver and keeper of the workers’ choir. She stores people’s voices on paper rolls and plays them on a foot-powered organ."
+  },
+  {
+    "id": "sky-eye",
+    "name": "Eye Station",
+    "keys": [
+      "Eye Station"
+    ],
+    "category": "place",
+    "about": "A copper dome sits above the storm. Mirrors relay the cloud map to the valley, but only a signed strip of paper can close the postal line.",
+    "text": "A copper dome sits above the storm. Mirrors relay the cloud map to the valley, but only a signed strip of paper can close the postal line.",
+    "image": {
+      "image": "eye.webp"
+    }
+  },
+  {
+    "id": "eye-clerk",
+    "name": "Dr Vale",
+    "keys": [
+      "Dr Vale",
+      "Eye Station"
+    ],
+    "category": "person",
+    "person": true,
+    "about": "The station’s only observer counts lightning in the space between sips of tea. She sends two reports, one for the weather and one for the people below.",
+    "text": "The station’s only observer counts lightning in the space between sips of tea. She sends two reports, one for the weather and one for the people below."
+  }
+]

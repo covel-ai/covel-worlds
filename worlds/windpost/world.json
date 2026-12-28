@@ -1,0 +1,158 @@
+{
+  "version": "1.0.0",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "fantasy",
+    "aviation",
+    "strategy",
+    "delivery",
+    "exploration",
+    "offline"
+  ],
+  "title": {
+    "en": "Windpost",
+    "zh": "风暴邮路"
+  },
+  "summary": {
+    "en": "A red biplane, seven undelivered parcels and twelve shifts before a storm cuts off the sky islands. Plan your cargo, patch your wings and decide whose letter gets through.",
+    "zh": "风暴封航前只剩十二个时段。开着红色双翼机穿梭五座云峰，给七件邮件排优先级，修机翼、接人、送回最后一份气象记录。"
+  },
+  "cover": "cover.webp",
+  "theme": "breeze-stage",
+  "themeSettings": {
+    "dialogueFrame": "ribbon",
+    "glassBlur": 12
+  },
+  "main": "official.narrator",
+  "plugins": [
+    "official.narrator",
+    "windpost.dispatch",
+    "official.time",
+    "official.items",
+    "official.scene",
+    "official.relations",
+    "official.lore",
+    "official.plot"
+  ],
+  "pluginSources": {
+    "covel.field-workshop": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/field-workshop",
+    "covel.supply-guard": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/supply-guard",
+    "covel.courier-board": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/courier-board",
+    "covel.shift-bell": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/shift-bell"
+  },
+  "settings": {
+    "official.narrator": {
+      "world": {
+        "file": {
+          "en": "world.en.md",
+          "zh": "world.zh.md"
+        }
+      },
+      "openings": [
+        {
+          "id": "start",
+          "text": {
+            "file": {
+              "en": "opening.en.md",
+              "zh": "opening.zh.md"
+            }
+          }
+        }
+      ]
+    },
+    "windpost.dispatch": {
+      "views": {
+        "glass": {
+          "image": "glass.webp"
+        },
+        "bells": {
+          "image": "bells.webp"
+        },
+        "loom": {
+          "image": "loom.webp"
+        },
+        "eye": {
+          "image": "eye.webp"
+        }
+      }
+    },
+    "official.time": {
+      "clock": {
+        "file": {
+          "en": "time-clock.en.json",
+          "zh": "time-clock.zh.json"
+        }
+      }
+    },
+    "official.items": {
+      "start": {
+        "file": {
+          "en": "items-start.en.json",
+          "zh": "items-start.zh.json"
+        }
+      },
+      "shop": {
+        "file": {
+          "en": "items-shop.en.json",
+          "zh": "items-shop.zh.json"
+        }
+      },
+      "currency": {
+        "item": "stamp"
+      },
+      "shopPlaces": [
+        "loom",
+        "roost"
+      ]
+    },
+    "official.scene": {
+      "places": {
+        "file": {
+          "en": "scene-places.en.json",
+          "zh": "scene-places.zh.json"
+        }
+      },
+      "cast": {
+        "file": {
+          "en": "scene-cast.en.json",
+          "zh": "scene-cast.zh.json"
+        }
+      },
+      "start": {
+        "place": "roost",
+        "present": [
+          "roost-clerk"
+        ]
+      }
+    },
+    "official.relations": {
+      "entities": {
+        "file": {
+          "en": "relations-entities.en.json",
+          "zh": "relations-entities.zh.json"
+        }
+      }
+    },
+    "official.lore": {
+      "entries": {
+        "file": {
+          "en": "lore-entries.en.json",
+          "zh": "lore-entries.zh.json"
+        }
+      }
+    },
+    "official.plot": {
+      "points": {
+        "file": {
+          "en": "plot-points.en.json",
+          "zh": "plot-points.zh.json"
+        }
+      }
+    }
+  }
+}

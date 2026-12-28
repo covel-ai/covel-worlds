@@ -1,0 +1,153 @@
+{
+  "version": "1.0.0",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "mystery",
+    "radio",
+    "deduction",
+    "sound",
+    "interactive-fiction",
+    "offline"
+  ],
+  "title": {
+    "en": "Seven Minutes on Air",
+    "zh": "停电后七分钟"
+  },
+  "summary": {
+    "en": "Host the last live radio show in a city going dark. Compare callers and background sounds, spot recycled tape, then choose what to broadcast and who stays anonymous.",
+    "zh": "全城逐街熄灯，只有你的电台还在直播。用七分钟交叉核对来电与背景声，识破被挪用的旧录音。播什么、给谁匿名，都会改变故事的走向。"
+  },
+  "cover": "cover.webp",
+  "theme": "midnight-dossier",
+  "themeSettings": {
+    "signalAccent": "crimson",
+    "gridTexture": true,
+    "cornerStyle": "crisp"
+  },
+  "main": "official.narrator",
+  "plugins": [
+    "official.narrator",
+    "aircheck.console",
+    "official.time",
+    "official.items",
+    "official.scene",
+    "official.relations",
+    "official.lore",
+    "official.plot"
+  ],
+  "pluginSources": {
+    "covel.loadout-rack": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/loadout-rack",
+    "covel.field-workshop": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/field-workshop",
+    "covel.shift-bell": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/shift-bell"
+  },
+  "settings": {
+    "official.narrator": {
+      "world": {
+        "file": {
+          "en": "world.en.md",
+          "zh": "world.zh.md"
+        }
+      },
+      "openings": [
+        {
+          "id": "start",
+          "text": {
+            "file": {
+              "en": "opening.en.md",
+              "zh": "opening.zh.md"
+            }
+          }
+        }
+      ]
+    },
+    "aircheck.console": {
+      "west": {
+        "image": "west.webp"
+      },
+      "east": {
+        "image": "east.webp"
+      },
+      "dawn": {
+        "image": "dawn.webp"
+      }
+    },
+    "official.time": {
+      "clock": {
+        "parts": [
+          "23:53",
+          "23:54",
+          "23:55",
+          "23:56",
+          "23:57",
+          "23:58",
+          "23:59",
+          "00:00"
+        ],
+        "turnsPerPart": 20
+      }
+    },
+    "official.items": {
+      "start": {
+        "file": {
+          "en": "items-start.en.json",
+          "zh": "items-start.zh.json"
+        }
+      }
+    },
+    "official.scene": {
+      "places": {
+        "file": {
+          "en": "scene-places.en.json",
+          "zh": "scene-places.zh.json"
+        }
+      },
+      "cast": {
+        "file": {
+          "en": "scene-cast.en.json",
+          "zh": "scene-cast.zh.json"
+        }
+      },
+      "start": {
+        "place": "desk0",
+        "present": [
+          "producer"
+        ]
+      }
+    },
+    "official.relations": {
+      "entities": {
+        "file": {
+          "en": "relations-entities.en.json",
+          "zh": "relations-entities.zh.json"
+        }
+      },
+      "relations": {
+        "file": {
+          "en": "relations-relations.en.json",
+          "zh": "relations-relations.zh.json"
+        }
+      }
+    },
+    "official.lore": {
+      "entries": {
+        "file": {
+          "en": "lore-entries.en.json",
+          "zh": "lore-entries.zh.json"
+        }
+      }
+    },
+    "official.plot": {
+      "points": {
+        "file": {
+          "en": "plot-points.en.json",
+          "zh": "plot-points.zh.json"
+        }
+      }
+    }
+  }
+}

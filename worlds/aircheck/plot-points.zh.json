@@ -1,0 +1,49 @@
+[
+  {
+    "id": "on-air",
+    "if": {
+      "radioReports": {
+        "min": 1
+      }
+    },
+    "quest": "深夜节目",
+    "goal": "完成一次播报",
+    "giver": "小满"
+  },
+  {
+    "id": "verify",
+    "if": {
+      "radioProof": {
+        "min": 2
+      }
+    },
+    "quest": "第二来源",
+    "goal": "给两条消息找到有效的双重证据"
+  },
+  {
+    "id": "privacy",
+    "if": {
+      "radioRounds": {
+        "min": 3
+      },
+      "radioLeaks": {
+        "max": 0
+      },
+      "radioReports": {
+        "min": 1
+      }
+    },
+    "quest": "守住承诺",
+    "goal": "播出消息并且没有暴露线人"
+  },
+  {
+    "id": "after",
+    "if": {
+      "radioRounds": {
+        "min": 3
+      }
+    },
+    "stage": "天亮换班",
+    "tell": "早班已经到了。让夜班主播安静地看完播出记录，话筒保持关闭。"
+  }
+]

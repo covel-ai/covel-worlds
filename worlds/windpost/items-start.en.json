@@ -1,0 +1,26 @@
+[
+  {
+    "id": "stamp",
+    "name": "Postage stamp",
+    "count": 3,
+    "droppable": false,
+    "about": "Two buy fuel or a repair at any station."
+  },
+  {
+    "id": "silk",
+    "name": "Sail silk",
+    "count": 2,
+    "about": "For repairs, trade or extra deliveries."
+  },
+  {
+    "id": "oil",
+    "name": "Lamp oil",
+    "count": 1
+  },
+  {
+    "id": "patch",
+    "name": "Wing patch",
+    "count": 1,
+    "about": "Use at the flight desk."
+  }
+]

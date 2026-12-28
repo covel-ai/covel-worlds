@@ -1,0 +1,34 @@
+[
+  {
+    "id": "desk0",
+    "name": "Call desk",
+    "about": "The phone lights have a battery of their own.",
+    "image": {
+      "image": "cover.webp"
+    }
+  },
+  {
+    "id": "desk1",
+    "name": "Editing bench",
+    "about": "A lamp throws the shape of the spools across the ceiling.",
+    "image": {
+      "image": "cover.webp"
+    }
+  },
+  {
+    "id": "desk2",
+    "name": "Live booth",
+    "about": "The sponsor has the other microphone. Its switch is yours.",
+    "image": {
+      "image": "cover.webp"
+    }
+  },
+  {
+    "id": "roof",
+    "name": "Station roof",
+    "about": "Paper messages travel on a clothesline between rooftops.",
+    "image": {
+      "image": "dawn.webp"
+    }
+  }
+]

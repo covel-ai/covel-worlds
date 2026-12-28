@@ -1,0 +1,27 @@
+[
+  {
+    "id": "roost-clerk",
+    "name": "Aunt Orr",
+    "about": "Postmaster and former stunt flyer. She can tell whose handwriting is on a parcel just by how the string is knotted."
+  },
+  {
+    "id": "glass-clerk",
+    "name": "Lin",
+    "about": "A botanist who has been hand-pollinating flowers with the same paintbrush for seventeen winters. She sends oranges downhill in pairs."
+  },
+  {
+    "id": "bells-clerk",
+    "name": "Bo",
+    "about": "A bell tuner who feels the vibration through a bare wrist. Talks to pilots by striking a rail, then waits for a reply."
+  },
+  {
+    "id": "loom-clerk",
+    "name": "Aster",
+    "about": "Night weaver and keeper of the workers’ choir. She stores people’s voices on paper rolls and plays them on a foot-powered organ."
+  },
+  {
+    "id": "eye-clerk",
+    "name": "Dr Vale",
+    "about": "The station’s only observer counts lightning in the space between sips of tea. She sends two reports, one for the weather and one for the people below."
+  }
+]

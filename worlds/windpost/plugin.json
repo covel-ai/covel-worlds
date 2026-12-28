@@ -1,0 +1,32 @@
+{
+  "id": "windpost.dispatch",
+  "version": "1.0.0",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "gameplay",
+    "windpost"
+  ],
+  "title": {
+    "en": "Flight Desk",
+    "zh": "飞行签派台"
+  },
+  "summary": {
+    "en": "Choose a plane and load, fly, refuel and repair across five stations. The desk resolves mail, income and the ending.",
+    "zh": "选机型、装载邮件，在五站之间飞行、加油和修理。签派台负责签收、结算与结局。"
+  },
+  "category": "gameplay",
+  "uses": [
+    "activity@1",
+    "items@1",
+    "time@1",
+    "scene@1",
+    "relations@1",
+    "changes@1",
+    "windpost-crew@1"
+  ]
+}

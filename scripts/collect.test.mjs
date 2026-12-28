@@ -9,8 +9,13 @@ import { extractWorlds, parseManifest, findWorlds } from "./world-adapter.mjs";
 import { github, schema, kitModule } from "./kit.mjs";
 
 const config = JSON.parse(await readFile(new URL("../catalog/config.json", import.meta.url), "utf8"));
-const manifest = await readFile(new URL("../worlds/lantern-island/world.json", import.meta.url), "utf8");
-const parsedManifest = JSON.parse(manifest);
+// Keep the parser fixtures independent from media and plugin files in the playable worlds.
+const parsedManifest = {
+  title: { en: "Radio Test", zh: "电台测试" }, summary: { en: "Two channels", zh: "两个频道" },
+  version: "1.0.0", covel: ">=0.1.0-0", license: "MIT", main: "official.narrator", plugins: ["official.narrator"],
+  settings: { "official.narrator": { world: { file: { en: "world.en.md", zh: "world.zh.md" } } } },
+};
+const manifest = JSON.stringify(parsedManifest);
 const metadata = (id = 1, name = `creator/worlds-${id}`) => ({
   id, name: name.split("/")[1], full_name: name, private: false, default_branch: "main", topics: ["covel-world"],
   owner: { id: 12, login: name.split("/")[0] }, stargazers_count: 3, license: { spdx_id: "MIT" },
@@ -26,8 +31,8 @@ function source(files) {
 }
 const worldSource = () => source({
   "world.json": manifest,
-  "world.en.md": "# Lantern Island\n",
-  "world.zh.md": "# 灯塔岛\n",
+  "world.en.md": "# Radio Test\n",
+  "world.zh.md": "# 电台测试\n",
   "README.md": "# Read me\n",
 });
 const now = new Date("2026-10-29T00:00:00Z");
@@ -37,6 +42,7 @@ test("official local worlds come from world.json manifests with installer fields
   assert.equal(catalog.mode, "local");
   assert.equal(catalog.generatedAt, null);
   assert.equal(catalog.stats.packages, 2);
+  assert.deepEqual(catalog.entries.map((e) => e.id).sort(), ["aircheck", "windpost"]);
   assert.equal(catalog.stats.repositories, 1);
   for (const entry of catalog.entries) {
     assert.equal(entry.status, "indexed");
@@ -75,7 +81,7 @@ test("indexed metadata does not grant official status; links and translations st
   assert.equal(entry.official, false);
   assert.match(entry.readmeUrl, new RegExp(`/blob/${"a".repeat(40)}/README.md$`));
   assert.match(entry.pinnedUrl, new RegExp(`/tree/${"a".repeat(40)}$`));
-  assert.equal(entry.translations["zh-CN"].name, "灯塔岛");
+  assert.equal(entry.translations["zh-CN"].name, "电台测试");
   assert.match(entry.sourceTreeHash, /^[a-f0-9]{64}$/);
   assert.equal(entry.contentHash, null);
   assert.equal(entry.hashScheme, null);

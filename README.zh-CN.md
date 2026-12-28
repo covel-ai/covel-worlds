@@ -8,10 +8,11 @@
 
 ## 安装
 
-在 Covel 中打开 **设置 → 扩展包**，粘贴 `covel-ai/covel-worlds#worlds/lantern-island`（或输入在线目录 API `https://api.covel.cc/v1/catalog?kind=worlds&status=indexed&limit=100`），预览并确认安装；也可以通过命令行安装：
+在 Covel 中打开 **设置 → 安装扩展包**，粘贴 `covel-ai/covel-worlds#worlds/windpost`（或输入在线目录 API `https://api.covel.cc/v1/catalog?kind=worlds&status=indexed&limit=100`），预览并确认安装；也可以通过命令行安装：
 
 ```sh
-node cli/pack.ts install covel-ai/covel-worlds --subpath worlds/lantern-island
+node cli/pack.ts install covel-ai/covel-worlds --subpath worlds/windpost
+node cli/pack.ts list
 ```
 
 也可以从目录 API（`--entry <id或key>`）安装，或直接导入根目录包含 `world.json` 的 ZIP 压缩包（`<world-id>.zip`）。世界包包含剧情、规则配置及可选主题/媒体；外部插件需要显式授权后才会在沙箱运行。详见[发布与更新](docs/publishing.md)。
@@ -24,7 +25,14 @@ node cli/pack.ts install covel-ai/covel-worlds --subpath worlds/lantern-island
 
 缺少有效 `world.json` 元数据的仓库会标记为待完善；归档仓库可筛选。移除两个标签即可退出社区目录；公开性与黑名单规则始终生效。
 
-仓库提供[灯塔岛](worlds/lantern-island/)和[发条集市](worlds/clockwork-market/)两个官方示例。页面介绍均来自 `world.json`。
+| 世界 | 第一件要决定的事 | 还可以玩什么 |
+| --- | --- | --- |
+| [风暴邮路](worlds/windpost/README.zh-CN.md) | 五座云峰即将封航，选哪架飞机，先带哪几件邮件？ | 七件邮件、两趟顺风救援、四座外站插画和八种结局。 |
+| [停电后七分钟](worlds/aircheck/README.zh-CN.md) | 两个频段只能保一个。下一分钟，要接谁的电话？ | 两套夜班、十八段来电、四种可重听的声音线索和九种结局。 |
+
+两款游戏都有固定开场，无需模型，靠行动按钮就能通关。安装后，请到「设置 → 权限」逐个审查插件。Covel `0.1.0-rc1` 识别根插件，可以运行核心玩法。支持随包多插件的客户端还会为每个世界识别三位助手。插件库里的额外工具可以跳过，下载和运行分别确认。
+
+旧版示例世界已从当前目录移除，使用旧存档的玩家请保留对应文件。
 
 ## 参与贡献
 

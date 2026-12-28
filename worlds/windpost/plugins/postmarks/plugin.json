@@ -1,0 +1,26 @@
+{
+  "id": "windpost.postmarks",
+  "version": "1.0.0",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "gameplay",
+    "windpost"
+  ],
+  "title": {
+    "en": "Postmark Album",
+    "zh": "云峰邮戳册"
+  },
+  "summary": {
+    "en": "Collect four first-landing impressions. Piece together an old postal promise and earn an emergency fuel flask.",
+    "zh": "集齐四站的首次落地邮戳，拼出老邮差的约定，领一壶备用油。"
+  },
+  "category": "gameplay",
+  "uses": [
+    "items@1"
+  ]
+}

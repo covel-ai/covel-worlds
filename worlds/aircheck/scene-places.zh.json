@@ -1,0 +1,34 @@
+[
+  {
+    "id": "desk0",
+    "name": "接线台",
+    "about": "电话指示灯靠自己的电池亮着。",
+    "image": {
+      "image": "cover.webp"
+    }
+  },
+  {
+    "id": "desk1",
+    "name": "剪辑台",
+    "about": "灯把卷盘的影子投上天花板。",
+    "image": {
+      "image": "cover.webp"
+    }
+  },
+  {
+    "id": "desk2",
+    "name": "直播间",
+    "about": "另一支话筒在赞助商那边，开关在你手里。",
+    "image": {
+      "image": "cover.webp"
+    }
+  },
+  {
+    "id": "roof",
+    "name": "电台天台",
+    "about": "一条晾衣绳在天台之间传递纸条。",
+    "image": {
+      "image": "dawn.webp"
+    }
+  }
+]
