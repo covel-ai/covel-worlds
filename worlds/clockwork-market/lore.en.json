@@ -1,0 +1,15 @@
+[
+  {
+    "id": "closing-bell",
+    "name": "The Thirteenth Bell",
+    "about": "The market's closing deadline rule",
+    "text": "The market closes at the thirteenth bell. Unclaimed promises become brass tokens."
+  },
+  {
+    "id": "tess",
+    "name": "Tess",
+    "person": true,
+    "about": "Clockwork repairer who recognizes serial marks",
+    "text": "Tess repairs brass mechanisms on Platform 2 and remembers the makers behind old parcel stamps."
+  }
+]

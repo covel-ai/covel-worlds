@@ -5,11 +5,12 @@ import { readFile, writeFile, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { collectLocal, collectRemote, writeCatalog, validateConfig } from "./collect.mjs";
-import { extractWorlds, parseYaml, findWorlds } from "./world-adapter.mjs";
+import { extractWorlds, parseManifest, findWorlds } from "./world-adapter.mjs";
 import { github, schema, kitModule } from "./kit.mjs";
 
 const config = JSON.parse(await readFile(new URL("../catalog/config.json", import.meta.url), "utf8"));
-const manifest = await readFile(new URL("../worlds/lantern-island/world.yaml", import.meta.url), "utf8");
+const manifest = await readFile(new URL("../worlds/lantern-island/world.json", import.meta.url), "utf8");
+const parsedManifest = JSON.parse(manifest);
 const metadata = (id = 1, name = `creator/worlds-${id}`) => ({
   id, name: name.split("/")[1], full_name: name, private: false, default_branch: "main", topics: ["covel-world"],
   owner: { id: 12, login: name.split("/")[0] }, stargazers_count: 3, license: { spdx_id: "MIT" },
@@ -23,10 +24,15 @@ function source(files) {
   });
   return { tree, blobs, read: async (file) => blobs.get(file.sha) };
 }
-const worldSource = () => source({ "world.yaml": manifest, "WORLD.md": "# Lore", "README.md": "# Read me", "world.zh-CN.yaml": "name: 灯塔岛\nsummary: 海岛谜案" });
+const worldSource = () => source({
+  "world.json": manifest,
+  "world.en.md": "# Lantern Island\n",
+  "world.zh.md": "# 灯塔岛\n",
+  "README.md": "# Read me\n",
+});
 const now = new Date("2026-10-29T00:00:00Z");
 
-test("official local worlds come from manifests with honest unknown metrics and compatibility", async () => {
+test("official local worlds come from world.json manifests with installer fields and honest unknown metrics", async () => {
   const catalog = await collectLocal(config);
   assert.equal(catalog.mode, "local");
   assert.equal(catalog.generatedAt, null);
@@ -35,7 +41,9 @@ test("official local worlds come from manifests with honest unknown metrics and 
   for (const entry of catalog.entries) {
     assert.equal(entry.status, "indexed");
     assert.equal(entry.official, true);
-    assert.equal(entry.covelVersion, null);
+    assert.equal(entry.covelVersion, ">=0.1.0-0");
+    assert.equal(entry.github, "covel-ai/covel-worlds");
+    assert.equal(entry.ref, "main");
     assert.equal(entry.stars, null);
     assert.equal(entry.downloadRequests, null);
     assert.equal(entry.contentHash, null);
@@ -45,7 +53,12 @@ test("official local worlds come from manifests with honest unknown metrics and 
 });
 
 test("one malformed sibling remains a pending package without dropping a valid world", async () => {
-  const files = source({ "worlds/good/world.yaml": manifest, "worlds/good/WORLD.md": "Lore", "worlds/bad/world.yaml": "name: [" });
+  const files = source({
+    "worlds/good/world.json": manifest,
+    "worlds/good/world.en.md": "Lore",
+    "worlds/good/world.zh.md": "设定",
+    "worlds/bad/world.json": "{bad",
+  });
   const result = await extractWorlds({ repo: metadata(), ...files, config, discovery: "topic", commitSha: "a".repeat(40) });
   assert.equal(result.entries.length, 2);
   assert.equal(result.entries.find((entry) => entry.path === "worlds/good").status, "indexed");
@@ -77,23 +90,31 @@ test("missing manifest uses a repository candidate; archived packages have no in
   assert.equal(archived.entries[0].installUrl, null);
 });
 
-test("invalid YAML/aliases/inline locales cannot become display metadata", () => {
-  for (const value of ["[1, 2]", "a: 1\na: 2", "a: !execute x", "a: &a [*a]"]) assert.throws(() => parseYaml(value), github.MetadataError);
-  assert.throws(() => parseYaml("x".repeat(github.MAX_FILE_BYTES + 1)), /256 KiB/);
+test("invalid JSON or oversized world.json cannot become display metadata", () => {
+  for (const value of ["[1, 2]", "{bad", "null"]) assert.throws(() => parseManifest(value), github.MetadataError);
+  assert.throws(() => parseManifest("x".repeat(github.MAX_FILE_BYTES + 1)), /256 KiB/);
 });
 
-test("invalid translation degrades that locale, while an API error aborts publication", async () => {
-  const files = source({ "world.yaml": manifest, "WORLD.md": "Lore", "world.zh-CN.yaml": "name: [" });
+test("missing referenced file marks world pending while an API error aborts publication", async () => {
+  const files = source({ "world.json": manifest, "world.en.md": "Lore" });
   const result = await extractWorlds({ repo: metadata(), ...files, config, discovery: "topic" });
-  assert.equal(result.entries[0].status, "indexed");
-  assert.deepEqual(result.entries[0].translations, {});
-  assert.equal(result.issues.length, 1);
-  await assert.rejects(extractWorlds({ repo: metadata(), tree: files.tree, read: async () => { throw new github.GitHubError("rate limit", 429); }, config, discovery: "topic" }), (error) => error.status === 429);
+  assert.equal(result.entries[0].status, "pending");
+  assert.ok(result.entries[0].problems.includes("missing-file"));
+  await assert.rejects(
+    extractWorlds({ repo: metadata(), tree: files.tree, read: async () => { throw new github.GitHubError("rate limit", 429); }, config, discovery: "topic" }),
+    (error) => error.status === 429,
+  );
 });
 
 test("package tree fingerprint ignores changes to a monorepo sibling", async () => {
-  const first = source({ "worlds/a/world.yaml": manifest, "worlds/a/WORLD.md": "Lore", "worlds/b/world.yaml": manifest, "worlds/b/WORLD.md": "Old" });
-  const next = source({ "worlds/a/world.yaml": manifest, "worlds/a/WORLD.md": "Lore", "worlds/b/world.yaml": manifest, "worlds/b/WORLD.md": "New" });
+  const first = source({
+    "worlds/a/world.json": manifest, "worlds/a/world.en.md": "Lore", "worlds/a/world.zh.md": "设定",
+    "worlds/b/world.json": manifest, "worlds/b/world.en.md": "Old", "worlds/b/world.zh.md": "旧",
+  });
+  const next = source({
+    "worlds/a/world.json": manifest, "worlds/a/world.en.md": "Lore", "worlds/a/world.zh.md": "设定",
+    "worlds/b/world.json": manifest, "worlds/b/world.en.md": "New", "worlds/b/world.zh.md": "新",
+  });
   const a = await extractWorlds({ repo: metadata(), ...first, config, discovery: "topic" });
   const b = await extractWorlds({ repo: metadata(), ...next, config, discovery: "topic" });
   assert.equal(a.entries[0].sourceTreeHash, b.entries[0].sourceTreeHash);
@@ -103,8 +124,8 @@ test("package tree fingerprint ignores changes to a monorepo sibling", async () 
 test("unsafe and linked manifest paths are excluded from discovery", () => {
   const file = { type: "blob", mode: "100644", sha: "a".repeat(40) };
   assert.deepEqual(findWorlds([
-    { ...file, path: "../world.yaml" }, { ...file, path: "node_modules/a/world.yaml" },
-    { ...file, path: "world.yaml", mode: "120000" },
+    { ...file, path: "../world.json" }, { ...file, path: "node_modules/a/world.json" },
+    { ...file, path: "world.json", mode: "120000" },
   ]), []);
 });
 
@@ -174,7 +195,7 @@ test("config rejects malformed topics, identity lists and unexplained exclusions
 
 test("world release sidecar binds manifest version and keeps the parsed commit", async () => {
   const repos = [metadata(1)];
-  const version = /version:\s*['"]?([^\s'"\n]+)/.exec(manifest)[1];
+  const version = parsedManifest.version;
   let received;
   const result = await collectRemote({ ...config, seedRepositories: [] }, { now, get: fixtureGet(repos, async (endpoint) => {
     if (endpoint.includes("/tags?")) return [{ name: `v${version}`, commit: { sha: "a".repeat(40) } }];

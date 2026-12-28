@@ -29,7 +29,7 @@ export async function collectRemote(config, { get = github.createGitHubClient(),
   const excluded = new Set(Object.keys(config.excludeRepositories).map((name) => name.toLowerCase()));
   const names = [...new Set([...discovered, ...seeds].map((name) => name.toLowerCase()))].filter((name) => !excluded.has(name)).sort();
   const fetchedAt = now.toISOString();
-  const roundConfig = { adapterVersion: 2, ...config };
+  const roundConfig = { adapterVersion: 3, ...config };
   const round = await collectRound({ names, config: roundConfig, checkpoint, now: () => fetchedAt,
     collect: async (name) => {
       const repo = await get(github.repositoryPath(name), { optional: true });

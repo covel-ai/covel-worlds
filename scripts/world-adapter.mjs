@@ -1,2 +1,2 @@
 import { kitAdapter } from "./kit.mjs";
-export const { parseYaml, findWorlds, candidate, normalizeWorld, extractWorlds } = await kitAdapter("worlds");
+export const { parseManifest, validateWorldStructure, inspectWorldReferences, findWorlds, candidate, normalizeWorld, extractWorlds } = await kitAdapter("worlds");

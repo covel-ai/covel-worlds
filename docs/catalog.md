@@ -58,7 +58,7 @@ npm run collect           # public GitHub discovery; GITHUB_TOKEN is optional lo
 npm run build:pages       # build using the successfully collected snapshot
 ```
 
-The collector recognizes both Topics and discovers regular `world.yaml` files.
+The collector recognizes both Topics and discovers regular `world.json` files.
 It reads metadata by immutable Git blobs from one resolved commit per repository.
 Package descriptions and README links refer to that commit. `contentHash` remains
 null until the service reads actual package bytes; `sourceTreeHash` is the separate
