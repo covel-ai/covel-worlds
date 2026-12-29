@@ -63,9 +63,11 @@ test("worlds use the shared local UI: translated search, source tabs, details an
   await expect(page).toHaveURL(/q=/);
   await page.getByRole("button", { name: "切换为中文", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
-  await expect(page.locator(".package-name button")).toHaveText("风暴邮路");
+  await expect(page.locator(".package-name button")).toHaveText("风暴邮路 -demo");
+  await expect(page.locator(".package-row")).toContainText("测试版，内容和玩法随时可能更改。");
   await page.locator(".package-name button").click();
   await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("dialog")).toContainText("1.0.1-demo");
   await expect(page.getByRole("dialog").getByText(/连接共享服务后/)).toBeVisible();
   await expect(page.getByRole("button", { name: "下载 ZIP", exact: true })).toBeDisabled();
   await page.keyboard.press("Escape");

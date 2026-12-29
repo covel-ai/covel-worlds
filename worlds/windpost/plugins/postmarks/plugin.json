@@ -1,6 +1,6 @@
 {
   "id": "windpost.postmarks",
-  "version": "1.0.0",
+  "version": "1.0.1-demo",
   "covel": ">=0.1.0-0",
   "license": "MIT",
   "author": {
@@ -9,15 +9,16 @@
   },
   "tags": [
     "gameplay",
-    "windpost"
+    "windpost",
+    "demo"
   ],
   "title": {
-    "en": "Postmark Album",
-    "zh": "云峰邮戳册"
+    "en": "Postmark Album -demo",
+    "zh": "云峰邮戳册 -demo"
   },
   "summary": {
-    "en": "Collect four first-landing impressions. Piece together an old postal promise and earn an emergency fuel flask.",
-    "zh": "集齐四站的首次落地邮戳，拼出老邮差的约定，领一壶备用油。"
+    "en": "Test build. Features may change at any time. Collect four first-landing impressions. Piece together an old postal promise and earn an emergency fuel flask.",
+    "zh": "测试版，功能随时可能更改。集齐四站的首次落地邮戳，拼出老邮差的约定，领一壶备用油。"
   },
   "category": "gameplay",
   "uses": [

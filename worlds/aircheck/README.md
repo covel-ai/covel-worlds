@@ -1,6 +1,8 @@
-# Seven Minutes on Air
+# Seven Minutes on Air -demo
 
 **English** · [简体中文](README.zh-CN.md)
+
+> **Test build. This world, its rules and its bundled plugins may change at any time.**
 
 Seven minutes of power. Three bulletins. One of two frequencies. The west side needs a shuttle and bread tickets. The east side needs reading lamps and a way to leave messages. In both editions someone would like to decide your last headline for you.
 

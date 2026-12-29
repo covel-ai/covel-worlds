@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1-demo",
   "covel": ">=0.1.0-0",
   "license": "MIT",
   "author": {
@@ -12,15 +12,16 @@
     "deduction",
     "sound",
     "interactive-fiction",
-    "offline"
+    "offline",
+    "demo"
   ],
   "title": {
-    "en": "Seven Minutes on Air",
-    "zh": "停电后七分钟"
+    "en": "Seven Minutes on Air -demo",
+    "zh": "停电后七分钟 -demo"
   },
   "summary": {
-    "en": "Host the last live radio show in a city going dark. Compare callers and background sounds, spot recycled tape, then choose what to broadcast and who stays anonymous.",
-    "zh": "全城逐街熄灯，只有你的电台还在直播。用七分钟交叉核对来电与背景声，识破被挪用的旧录音。播什么、给谁匿名，都会改变故事的走向。"
+    "en": "Test build. Content and rules may change at any time. Host the last live radio show in a city going dark. Compare callers and background sounds, spot recycled tape, then choose what to broadcast and who stays anonymous.",
+    "zh": "测试版，内容和玩法随时可能更改。全城逐街熄灯，只有你的电台还在直播。用七分钟交叉核对来电与背景声，识破被挪用的旧录音。播什么、给谁匿名，都会改变故事的走向。"
   },
   "cover": "cover.webp",
   "theme": "midnight-dossier",
@@ -41,9 +42,9 @@
     "official.plot"
   ],
   "pluginSources": {
-    "covel.loadout-rack": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/loadout-rack",
-    "covel.field-workshop": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/field-workshop",
-    "covel.shift-bell": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/shift-bell"
+    "covel.loadout-rack": "covel-ai/covel-plugins@738ab1966f2ff046d7f684411e18e1ec165b2a66#examples/loadout-rack",
+    "covel.field-workshop": "covel-ai/covel-plugins@738ab1966f2ff046d7f684411e18e1ec165b2a66#examples/field-workshop",
+    "covel.shift-bell": "covel-ai/covel-plugins@738ab1966f2ff046d7f684411e18e1ec165b2a66#examples/shift-bell"
   },
   "settings": {
     "official.narrator": {

@@ -1,6 +1,6 @@
 {
   "id": "windpost.forecast",
-  "version": "1.0.0",
+  "version": "1.0.1-demo",
   "covel": ">=0.1.0-0",
   "license": "MIT",
   "author": {
@@ -9,15 +9,16 @@
   },
   "tags": [
     "gameplay",
-    "windpost"
+    "windpost",
+    "demo"
   ],
   "title": {
-    "en": "Wind Reader",
-    "zh": "读风员"
+    "en": "Wind Reader -demo",
+    "zh": "读风员 -demo"
   },
   "summary": {
-    "en": "Inspect the next three shifts and spend two lift charts to save fuel and avoid hail.",
-    "zh": "查看未来三个时段的天气，用两张借风图节省油量、避开冰雹。"
+    "en": "Test build. Features may change at any time. Inspect the next three shifts and spend two lift charts to save fuel and avoid hail.",
+    "zh": "测试版，功能随时可能更改。查看未来三个时段的天气，用两张借风图节省油量、避开冰雹。"
   },
   "category": "gameplay",
   "uses": [

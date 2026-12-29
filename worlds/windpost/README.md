@@ -1,6 +1,8 @@
-# Windpost
+# Windpost -demo
 
 **English** · [简体中文](README.zh-CN.md)
+
+> **Test build. This world, its rules and its bundled plugins may change at any time.**
 
 Seven pieces of mail are waiting on five peaks. The pollen tin has two shifts to reach Glass Orchard. The bronze clapper takes up two slots. The storm chart is still on the other side of the ridge. Which promise will you keep first?
 

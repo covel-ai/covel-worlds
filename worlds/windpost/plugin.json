@@ -1,6 +1,6 @@
 {
   "id": "windpost.dispatch",
-  "version": "1.0.0",
+  "version": "1.0.1-demo",
   "covel": ">=0.1.0-0",
   "license": "MIT",
   "author": {
@@ -9,15 +9,16 @@
   },
   "tags": [
     "gameplay",
-    "windpost"
+    "windpost",
+    "demo"
   ],
   "title": {
-    "en": "Flight Desk",
-    "zh": "飞行签派台"
+    "en": "Flight Desk -demo",
+    "zh": "飞行签派台 -demo"
   },
   "summary": {
-    "en": "Choose a plane and load, fly, refuel and repair across five stations. The desk resolves mail, income and the ending.",
-    "zh": "选机型、装载邮件，在五站之间飞行、加油和修理。签派台负责签收、结算与结局。"
+    "en": "Test build. Features may change at any time. Choose a plane and load, fly, refuel and repair across five stations. The desk resolves mail, income and the ending.",
+    "zh": "测试版，功能随时可能更改。选机型、装载邮件，在五站之间飞行、加油和修理。签派台负责签收、结算与结局。"
   },
   "category": "gameplay",
   "uses": [

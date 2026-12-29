@@ -53,7 +53,12 @@ test("official local worlds come from world.json manifests with installer fields
     assert.equal(entry.stars, null);
     assert.equal(entry.downloadRequests, null);
     assert.equal(entry.contentHash, null);
-    assert.ok(entry.translations["zh-CN"].name);
+    assert.equal(entry.version, "1.0.1-demo");
+    assert.ok(entry.tags.includes("demo"));
+    assert.match(entry.name, / -demo$/);
+    assert.match(entry.description, /^Test build\. .*may change at any time\./);
+    assert.match(entry.translations["zh-CN"].name, / -demo$/);
+    assert.match(entry.translations["zh-CN"].description, /^测试版，.*随时可能更改。/);
   }
   schema.parseCatalog(catalog);
 });

@@ -1,6 +1,6 @@
 {
   "id": "windpost.lifeline",
-  "version": "1.0.0",
+  "version": "1.0.1-demo",
   "covel": ">=0.1.0-0",
   "license": "MIT",
   "author": {
@@ -9,15 +9,16 @@
   },
   "tags": [
     "gameplay",
-    "windpost"
+    "windpost",
+    "demo"
   ],
   "title": {
-    "en": "Jump Seat",
-    "zh": "顺风救援"
+    "en": "Jump Seat -demo",
+    "zh": "顺风救援 -demo"
   },
   "summary": {
-    "en": "Give a cargo slot to a stranded rigger or a young observer. Passengers stay on board until their destination.",
-    "zh": "给困在外站的吊索工或观测员让出一个货位。乘客会一直跟机到达目的地。"
+    "en": "Test build. Features may change at any time. Give a cargo slot to a stranded rigger or a young observer. Passengers stay on board until their destination.",
+    "zh": "测试版，功能随时可能更改。给困在外站的吊索工或观测员让出一个货位。乘客会一直跟机到达目的地。"
   },
   "category": "gameplay",
   "uses": [

@@ -1,6 +1,6 @@
 {
   "id": "aircheck.relay",
-  "version": "1.0.0",
+  "version": "1.0.1-demo",
   "covel": ">=0.1.0-0",
   "license": "MIT",
   "author": {
@@ -9,15 +9,16 @@
   },
   "tags": [
     "gameplay",
-    "aircheck"
+    "aircheck",
+    "demo"
   ],
   "title": {
-    "en": "Listener Network",
-    "zh": "听众联络网"
+    "en": "Listener Network -demo",
+    "zh": "听众联络网 -demo"
   },
   "summary": {
-    "en": "Each verified, confidential bulletin earns one volunteer shift. Relay it down the street or bring back editing tape.",
-    "zh": "每条核实且守住匿名承诺的消息，都能换来一班志愿者。让他们走街串巷传话，或送来额外引带。"
+    "en": "Test build. Features may change at any time. Each verified, confidential bulletin earns one volunteer shift. Relay it down the street or bring back editing tape.",
+    "zh": "测试版，功能随时可能更改。每条核实且守住匿名承诺的消息，都能换来一班志愿者。让他们走街串巷传话，或送来额外引带。"
   },
   "category": "gameplay",
   "uses": [

@@ -1,6 +1,6 @@
 {
   "id": "aircheck.console",
-  "version": "1.0.0",
+  "version": "1.0.1-demo",
   "covel": ">=0.1.0-0",
   "license": "MIT",
   "author": {
@@ -9,15 +9,16 @@
   },
   "tags": [
     "gameplay",
-    "aircheck"
+    "aircheck",
+    "demo"
   ],
   "title": {
-    "en": "Broadcast Console",
-    "zh": "直播控台"
+    "en": "Broadcast Console -demo",
+    "zh": "直播控台 -demo"
   },
   "summary": {
-    "en": "Screen calls, compare two sources and decide what to put on air in the last seven minutes of the shift.",
-    "zh": "在夜班最后七分钟接听电话、比对双重来源，决定播什么、给谁留匿名。"
+    "en": "Test build. Features may change at any time. Screen calls, compare two sources and decide what to put on air in the last seven minutes of the shift.",
+    "zh": "测试版，功能随时可能更改。在夜班最后七分钟接听电话、比对双重来源，决定播什么、给谁留匿名。"
   },
   "category": "gameplay",
   "uses": [

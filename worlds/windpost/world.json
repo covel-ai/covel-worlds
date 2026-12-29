@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1-demo",
   "covel": ">=0.1.0-0",
   "license": "MIT",
   "author": {
@@ -12,15 +12,16 @@
     "strategy",
     "delivery",
     "exploration",
-    "offline"
+    "offline",
+    "demo"
   ],
   "title": {
-    "en": "Windpost",
-    "zh": "风暴邮路"
+    "en": "Windpost -demo",
+    "zh": "风暴邮路 -demo"
   },
   "summary": {
-    "en": "A red biplane, seven undelivered parcels and twelve shifts before a storm cuts off the sky islands. Plan your cargo, patch your wings and decide whose letter gets through.",
-    "zh": "风暴封航前只剩十二个时段。开着红色双翼机穿梭五座云峰，给七件邮件排优先级，修机翼、接人、送回最后一份气象记录。"
+    "en": "Test build. Content and rules may change at any time. A red biplane, seven undelivered parcels and twelve shifts before a storm cuts off the sky islands. Plan your cargo, patch your wings and decide whose letter gets through.",
+    "zh": "测试版，内容和玩法随时可能更改。风暴封航前只剩十二个时段。开着红色双翼机穿梭五座云峰，给七件邮件排优先级，修机翼、接人、送回最后一份气象记录。"
   },
   "cover": "cover.webp",
   "theme": "breeze-stage",
@@ -40,10 +41,10 @@
     "official.plot"
   ],
   "pluginSources": {
-    "covel.field-workshop": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/field-workshop",
-    "covel.supply-guard": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/supply-guard",
-    "covel.courier-board": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/courier-board",
-    "covel.shift-bell": "covel-ai/covel-plugins@e0d51f1ad7cc3080e87a38b153c4b5abd4aa39f8#examples/shift-bell"
+    "covel.field-workshop": "covel-ai/covel-plugins@738ab1966f2ff046d7f684411e18e1ec165b2a66#examples/field-workshop",
+    "covel.supply-guard": "covel-ai/covel-plugins@738ab1966f2ff046d7f684411e18e1ec165b2a66#examples/supply-guard",
+    "covel.courier-board": "covel-ai/covel-plugins@738ab1966f2ff046d7f684411e18e1ec165b2a66#examples/courier-board",
+    "covel.shift-bell": "covel-ai/covel-plugins@738ab1966f2ff046d7f684411e18e1ec165b2a66#examples/shift-bell"
   },
   "settings": {
     "official.narrator": {

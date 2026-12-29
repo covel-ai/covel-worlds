@@ -25,10 +25,12 @@ Add **`covel-world` or `covel-worlds`** to the Topics in your public repository'
 
 Repositories without valid `world.json` metadata remain visible as pending entries. Archived repositories are filterable. Removing both topics removes a community repository unless it is a migration seed. Public visibility and moderation rules always apply.
 
+> **Both worlds and their bundled plugins are test builds. Content and rules may change at any time.**
+
 | World | First decision | More to discover |
 | --- | --- | --- |
-| [Windpost](worlds/windpost/README.md) | Choose a plane and load mail for five peaks before a storm. | Seven letters, optional rescue flights, four illustrated destinations and eight endings. |
-| [Seven Minutes on Air](worlds/aircheck/README.md) | Choose a frequency and decide whose call gets a minute of airtime. | Two shifts, eighteen call transcripts, four playable sound clues and nine sign-offs. |
+| [Windpost -demo](worlds/windpost/README.md) | Choose a plane and load mail for five peaks before a storm. | Seven letters, optional rescue flights, four illustrated destinations and eight endings. |
+| [Seven Minutes on Air -demo](worlds/aircheck/README.md) | Choose a frequency and decide whose call gets a minute of airtime. | Two shifts, eighteen call transcripts, four playable sound clues and nine sign-offs. |
 
 Both games have fixed openings and can be finished using the action buttons without a model. After installing, review each plugin under **Settings → Permissions**. Covel `0.1.0-rc1` recognizes the root plugin and runs the core game. A client with bundle support discovers three further crew plugins per world. Separate library add-ons are optional. Confirm each download and its execution permissions independently.
 

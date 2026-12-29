@@ -1,6 +1,6 @@
 {
   "id": "aircheck.switchboard",
-  "version": "1.0.0",
+  "version": "1.0.1-demo",
   "covel": ">=0.1.0-0",
   "license": "MIT",
   "author": {
@@ -9,15 +9,16 @@
   },
   "tags": [
     "gameplay",
-    "aircheck"
+    "aircheck",
+    "demo"
   ],
   "title": {
-    "en": "Switchboard",
-    "zh": "总机接线员"
+    "en": "Switchboard -demo",
+    "zh": "总机接线员 -demo"
   },
   "summary": {
-    "en": "Ask the producer to screen one extra line off air, even after the clock runs out.",
-    "zh": "每局请导播在后台多听一路，即使倒计时归零仍可使用。"
+    "en": "Test build. Features may change at any time. Ask the producer to screen one extra line off air, even after the clock runs out.",
+    "zh": "测试版，功能随时可能更改。每局请导播在后台多听一路，即使倒计时归零仍可使用。"
   },
   "category": "gameplay",
   "uses": [

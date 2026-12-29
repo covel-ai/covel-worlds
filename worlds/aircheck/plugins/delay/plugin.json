@@ -1,6 +1,6 @@
 {
   "id": "aircheck.delay",
-  "version": "1.0.0",
+  "version": "1.0.1-demo",
   "covel": ">=0.1.0-0",
   "license": "MIT",
   "author": {
@@ -9,15 +9,16 @@
   },
   "tags": [
     "gameplay",
-    "aircheck"
+    "aircheck",
+    "demo"
   ],
   "title": {
-    "en": "Seven-Second Delay",
-    "zh": "七秒延时器"
+    "en": "Seven-Second Delay -demo",
+    "zh": "七秒延时器 -demo"
   },
   "summary": {
-    "en": "Arm a single-use delay to remove the next protected name without spending a leader or switching tools.",
-    "zh": "预先开启一次性延时器，消去下一次播报里的受保护姓名，不耗引带，也无需换装备。"
+    "en": "Test build. Features may change at any time. Arm a single-use delay to remove the next protected name without spending a leader or switching tools.",
+    "zh": "测试版，功能随时可能更改。预先开启一次性延时器，消去下一次播报里的受保护姓名，不耗引带，也无需换装备。"
   },
   "category": "gameplay",
   "uses": [
