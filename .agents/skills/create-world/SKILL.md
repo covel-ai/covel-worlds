@@ -5,7 +5,7 @@ description: Create or update a Covel 0.1+ world pack (`world.json`) in covel-wo
 
 # Create a Covel world
 
-Build the requested world under `worlds/<id>/` (lowercase ASCII slug matching `/^[a-z0-9][a-z0-9_-]{0,63}$/`). Inspect `worlds/windpost/` for cargo and route mechanics and `worlds/aircheck/` for branching evidence and accessible local sound clips. Keep Covel's `docs/authors.md` as the single source of truth for official plugins, settings fields, visibility, secrets, and localization.
+Build the requested world under `worlds/<id>/` (lowercase ASCII slug matching `/^[a-z0-9][a-z0-9_-]{0,63}$/`). Inspect `worlds/windpost/` for cargo and route mechanics and `worlds/aircheck/` for branching evidence and accessible local sound clips. Keep Covel's `docs/authors.md` and `docs/reference/plugins.md` as the single source of truth for official plugins, settings fields, visibility, secrets, semantic plugin order (`official.plot` → `official.time` → `official.watch` → `official.actors`), and localization.
 
 ## 1. Layout
 
