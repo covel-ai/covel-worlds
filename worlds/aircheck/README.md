@@ -13,7 +13,7 @@ Seven minutes of power. Three bulletins. One of two frequencies. The west side n
 3. Check each caller's consent. A blank leader removes a name. The editing blade can do it once for free. Switch equipment in **Inventory**. The meter dates a tape, the headphones add listening notes and the cue lamp extends the audience of a correct broadcast.
 4. Three decisions end the show. Your evidence, reach, errors, confidentiality and volunteer work decide between nine sign-offs. Try the other frequency for three different stories.
 
-All six stories and eight of the endings work with the root plugin alone. There is no need to use a model, hear the sound or have network access to finish. Audio samples capture the surroundings. Both languages have full transcripts for the dialogue. Nothing plays until you press play.
+All six stories and eight of the endings work with the root plugin alone. There is no need to use a model, hear the sound or have network access to finish. Audio samples capture the surroundings. Both languages have full transcripts for the dialogue. Nothing plays until you press play. Each live call advances the clock by one minute; free conversation outside console actions uses the host's narrator and follows the studio clock's 20-turn pacing per minute.
 
 ## Installation
 
