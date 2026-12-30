@@ -13,15 +13,50 @@ async function contents(dir, prefix = "", files = new Map()) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const name = prefix + entry.name;
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) await contents(full, name + "/", files);
-    else {
-      if (!entry.isFile()) throw new Error(`${name}: expected regular file, no symlinks`);
-      if (["world.yaml", "world.yml", "WORLD.md"].includes(entry.name)) throw new Error(`${name}: legacy world file`);
-      if ((await lstat(full)).size > PACKAGING_LIMITS.maxFileBytes) throw new Error(`${name}: file too large`);
-      files.set(name, await readFile(full));
+    if (entry.isDirectory()) {
+      await contents(full, name + "/", files);
+      continue;
     }
+    if (!entry.isFile()) throw new Error(`${name}: expected regular file, no symlinks`);
+    if (["world.yaml", "world.yml", "WORLD.md"].includes(entry.name)) throw new Error(`${name}: legacy world file`);
+    if ((await lstat(full)).size > PACKAGING_LIMITS.maxFileBytes) throw new Error(`${name}: file too large`);
+    files.set(name, await readFile(full));
   }
   return files;
+}
+
+// Keep each plugin's paths relative to its own root, even for nested text files.
+function pluginPackages(files) {
+  const packages = new Map();
+  const root = new Map();
+  for (const [name, data] of files) {
+    if (!name.startsWith("plugins/")) {
+      root.set(name, data);
+      continue;
+    }
+    const prefix = `plugins/${name.split("/", 2)[1]}/`;
+    if (!packages.has(prefix)) packages.set(prefix, new Map());
+    packages.get(prefix).set(name.slice(prefix.length), data);
+  }
+  if (root.has("plugin.json")) packages.set("", root);
+  return packages;
+}
+
+function validatePlugins(files, folder, covelVersion, ids) {
+  const plugins = [];
+  for (const [prefix, subset] of pluginPackages(files)) {
+    const read = (file) => {
+      if (!subset.has(file)) throw new Error(`${folder}/${prefix}${file} missing`);
+      return JSON.parse(subset.get(file).toString("utf8"));
+    };
+    const plugin = read("plugin.json");
+    if (ids.has(plugin.id)) throw new Error(`Duplicate plugin id: ${plugin.id}`);
+    ids.add(plugin.id);
+    validatePluginPackage(subset, { id: plugin.id, version: plugin.version, covelVersion });
+    assert.deepEqual(Object.keys(read("texts/en/texts.json")).sort(), Object.keys(read("texts/zh/texts.json")).sort(), plugin.id);
+    plugins.push({ id: plugin.id, nested: Boolean(prefix) });
+  }
+  return plugins;
 }
 
 export async function examples() {
@@ -41,24 +76,7 @@ export async function examples() {
       if (!files.has(ref)) throw new Error(`${folder}: missing ${ref}`);
     }
 
-    // Validate each plugin separately as well as the complete archive consumed by older clients.
-    const plugins = [];
-    const roots = new Set([...files.keys()].filter((p) => p.startsWith("plugins/")).map((p) => p.split("/").slice(0, 2).join("/") + "/"));
-    if (files.has("plugin.json")) roots.add("");
-    for (const prefix of roots) {
-      const subset = new Map([...files].filter(([p]) => prefix ? p.startsWith(prefix) : !p.startsWith("plugins/"))
-        .map(([p, data]) => [p.slice(prefix.length), data]));
-      const read = (file) => {
-        if (!subset.has(file)) throw new Error(`${folder}/${prefix}${file} missing`);
-        return JSON.parse(subset.get(file).toString("utf8"));
-      };
-      const plugin = read("plugin.json");
-      if (ids.has(plugin.id)) throw new Error(`Duplicate plugin id: ${plugin.id}`);
-      ids.add(plugin.id);
-      validatePluginPackage(subset, { id: plugin.id, version: plugin.version, covelVersion: manifest.covel });
-      assert.deepEqual(Object.keys(read("texts/en/texts.json")).sort(), Object.keys(read("texts/zh/texts.json")).sort(), plugin.id);
-      plugins.push({ id: plugin.id, nested: Boolean(prefix) });
-    }
+    const plugins = validatePlugins(files, folder, manifest.covel, ids);
     worlds.push({ dir, folder, plugins });
   }
   return worlds;

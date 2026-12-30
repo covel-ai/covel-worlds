@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
+import { examples } from "./check-worlds.mjs";
 import { ending, letters, limit, routes, stations, weight } from "../worlds/windpost/routes.ts";
 import { broadcast, deadline, evidence, incident, lines, needsCut, signOff, stories } from "../worlds/aircheck/broadcast.ts";
 
@@ -8,11 +9,15 @@ const file = (name) => new URL("../worlds/" + name, import.meta.url);
 const json = async (name) => JSON.parse(await readFile(file(name), "utf8"));
 
 test("the released client can start both worlds without optional downloads", async () => {
+  const worlds = await examples();
   for (const [slug, root, children] of [
     ["aircheck", "console", ["delay", "relay", "switchboard"]],
     ["windpost", "dispatch", ["forecast", "lifeline", "postmarks"]],
   ]) {
     const world = await json(slug + "/world.json");
+    const { plugins } = worlds.find(({ folder }) => folder === slug);
+    assert.deepEqual(plugins.filter((p) => !p.nested).map((p) => p.id), [slug + "." + root]);
+    assert.deepEqual(plugins.filter((p) => p.nested).map((p) => p.id).sort(), children.map((child) => slug + "." + child));
     assert.equal((await json(slug + "/plugin.json")).id, slug + "." + root);
     assert.deepEqual(world.plugins.filter((id) => !id.startsWith("official.")), [slug + "." + root]);
     for (const child of children) {
