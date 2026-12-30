@@ -33,8 +33,16 @@
         "min": 1
       }
     },
+    "deadline": {
+      "if": {
+        "radioLeaks": {
+          "min": 1
+        }
+      },
+      "missed": "A private caller’s name went out on air."
+    },
     "quest": "Keep your word",
-    "goal": "Broadcast without exposing a private caller"
+    "goal": "Finish the broadcast with at least one report and no exposed private callers"
   },
   {
     "id": "after",
@@ -43,6 +51,11 @@
         "min": 3
       }
     },
+    "cancels": [
+      "on-air",
+      "verify",
+      "privacy"
+    ],
     "stage": "The day shift",
     "tell": "The morning crew is here. Leave the microphones off and let the night host read the aircheck."
   }
