@@ -2,7 +2,7 @@ import { readFile, readdir, mkdir, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { github, schema, kitModule } from "./kit.mjs";
-import { candidate, extractWorlds } from "./world-adapter.mjs";
+import { extractWorlds } from "./world-adapter.mjs";
 
 export const root = fileURLToPath(new URL("../", import.meta.url));
 
@@ -23,62 +23,8 @@ export function validateConfig(config) {
 
 export async function collectRemote(config, { get = github.createGitHubClient(), now = new Date(), checkpoint, releaseCheckpoint, onComplete = async () => {} } = {}) {
   validateConfig(config);
-  const { collectRound } = await kitModule("round");
-  const discovered = await github.discoverRepositories(get, config.topics, { now });
-  const seeds = new Set(config.seedRepositories.map((name) => name.toLowerCase()));
-  const excluded = new Set(Object.keys(config.excludeRepositories).map((name) => name.toLowerCase()));
-  const names = [...new Set([...discovered, ...seeds].map((name) => name.toLowerCase()))].filter((name) => !excluded.has(name)).sort();
-  const fetchedAt = now.toISOString();
-  const roundConfig = { adapterVersion: 3, ...config };
-  const round = await collectRound({ names, config: roundConfig, checkpoint, now: () => fetchedAt,
-    collect: async (name) => {
-      const repo = await get(github.repositoryPath(name), { optional: true });
-      if (!repo || repo.private !== false || repo.disabled) return null;
-      github.repositoryPath(repo.full_name);
-      if (!Number.isSafeInteger(repo.id) || repo.id < 1) throw new github.GitHubError("Repository is missing its numeric identity");
-      if (excluded.has(repo.full_name.toLowerCase())) return null;
-      const topic = config.topics.some((topic) => repo.topics?.includes(topic));
-      if (!topic && !seeds.has(name)) return null;
-      const discovery = topic ? "topic" : "seed";
-      const source = await github.repositoryTree(get, repo);
-      if (!source) return { repositoryId: repo.id, repo, seed: seeds.has(name), entries: [candidate(repo, { config, discovery, fetchedAt, problems: ["empty-repository"] })], issues: [] };
-      const result = await extractWorlds({ repo, tree: source.tree, commitSha: source.commitSha, config, discovery, fetchedAt,
-        read: (file) => github.readBlob(get, github.repositoryPath(repo.full_name), file) });
-      return { repositoryId: repo.id, repo, seed: seeds.has(name), ...result };
-    },
-    finalize: (results, { completedAt }) => {
-      // A rename may leave both the old seed and new topic name in membership.
-      // Keep one coherent observation of that repository, not mixed package trees.
-      const repositories = new Map(results.filter(Boolean).map((result) => [result.repositoryId, result]));
-      const entries = [...repositories.values()].flatMap((result) => result.entries);
-      const issues = [...repositories.values()].flatMap((result) => result.issues);
-      return { catalog: schema.createCatalog({ kind: "worlds", entries, topics: config.topics, generatedAt: completedAt, mode: "github", issues }), repositories: [...repositories.values()] };
-    },
-  });
-  // Seed exceptions are a small fixed migration list. Recheck their public
-  // identity even when their result was completed in an earlier budget run.
-  const unavailable = new Set();
-  for (const result of round.result.repositories.filter((item) => item.seed)) {
-    const live = await get(`/repositories/${result.repositoryId}`, { optional: true });
-    if (!live || live.private !== false || live.disabled || live.id !== result.repositoryId || live.owner?.id !== result.repo.owner?.id || live.full_name !== result.repo.full_name || live.archived !== result.repo.archived) unavailable.add(result.repositoryId);
-  }
-  const original = round.result.catalog;
-  const repositories = round.result.repositories.filter((item) => !unavailable.has(item.repositoryId));
-  const catalog = schema.createCatalog({ ...original, entries: original.entries.filter((entry) => !unavailable.has(entry.repositoryId)), issues: original.issues.filter((issue) => !round.result.repositories.some((item) => unavailable.has(item.repositoryId) && item.repo.full_name === issue.repository)) });
-  const { collectReleases } = await kitModule("releases");
-  const releases = await collectReleases({ get, repositories: repositories.map((item) => item.repo), entries: catalog.entries, checkpoint: releaseCheckpoint, config: roundConfig, now,
-    extractAtCommit: async (repo, commitSha) => {
-      const source = await github.repositoryTree(get, { ...repo, default_branch: commitSha });
-      if (!source || source.commitSha !== commitSha) throw new github.GitHubError("Release commit resolution changed");
-      const discovery = catalog.entries.find((entry) => entry.repositoryId === repo.id)?.discovery ?? "topic";
-      return extractWorlds({ repo, ...source, config, discovery, fetchedAt,
-        read: (file) => github.readBlob(get, github.repositoryPath(repo.full_name), file) });
-    },
-  });
-  await onComplete(catalog, releases.releases, releases.issues);
-  await releases.acknowledge();
-  await round.acknowledge();
-  return catalog;
+  const { collectCatalog } = await kitModule("collector");
+  return collectCatalog({ kind: "worlds", config, get, now, checkpoint, releaseCheckpoint, onComplete });
 }
 
 export async function collectLocal(config, directory = root) {

@@ -7,6 +7,7 @@ import { parseManifest, inspectWorldReferences } from "./world-adapter.mjs";
 
 const { validateWorldPackage, PACKAGING_LIMITS } = await kitModule("packager");
 const { validatePluginPackage } = await kitAdapter("plugins");
+const { partitionWorldPlugins } = await kitAdapter("worlds");
 export const worldsRoot = fileURLToPath(new URL("../worlds/", import.meta.url));
 
 async function contents(dir, prefix = "", files = new Map()) {
@@ -25,26 +26,9 @@ async function contents(dir, prefix = "", files = new Map()) {
   return files;
 }
 
-// Keep each plugin's paths relative to its own root, even for nested text files.
-function pluginPackages(files) {
-  const packages = new Map();
-  const root = new Map();
-  for (const [name, data] of files) {
-    if (!name.startsWith("plugins/")) {
-      root.set(name, data);
-      continue;
-    }
-    const prefix = `plugins/${name.split("/", 2)[1]}/`;
-    if (!packages.has(prefix)) packages.set(prefix, new Map());
-    packages.get(prefix).set(name.slice(prefix.length), data);
-  }
-  if (root.has("plugin.json")) packages.set("", root);
-  return packages;
-}
-
 function validatePlugins(files, folder, covelVersion, ids) {
   const plugins = [];
-  for (const [prefix, subset] of pluginPackages(files)) {
+  for (const [prefix, subset] of partitionWorldPlugins(files)) {
     const read = (file) => {
       if (!subset.has(file)) throw new Error(`${folder}/${prefix}${file} missing`);
       return JSON.parse(subset.get(file).toString("utf8"));
