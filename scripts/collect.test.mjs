@@ -224,3 +224,22 @@ test("a seed made private before finalization is removed even from a resumable r
   const catalog = await collectRemote(config, { now, get: fixtureGet(repos, async (endpoint) => endpoint === "/repositories/1" ? { ...repos[0], private: true } : undefined) });
   assert.equal(catalog.stats.entries, 0);
 });
+
+test("a resumed non-seed repository archived between attempts returns archived", async () => {
+  const { memoryCheckpoint } = await kitModule("round");
+  const checkpoint = memoryCheckpoint();
+  const repos = [{ ...metadata(1), archived: false }, { ...metadata(2), archived: false }];
+  const scoped = { ...config, seedRepositories: [] };
+  await assert.rejects(collectRemote(scoped, { now, checkpoint, get: fixtureGet(repos, async (endpoint) => {
+    if (endpoint === "/repos/creator/worlds-2") throw new github.GitHubError("budget exhausted", 429);
+  }) }), /budget exhausted/);
+  const archived = [{ ...repos[0], archived: true }, repos[1]];
+  const catalog = await collectRemote(scoped, { now, checkpoint, get: fixtureGet(archived, async (endpoint) => {
+    if (endpoint === "/repos/creator/worlds-1") throw new Error("completed repository must not refetch");
+  }) });
+  const first = catalog.entries.find((entry) => entry.repositoryId === 1);
+  const second = catalog.entries.find((entry) => entry.repositoryId === 2);
+  assert.equal(first.status, "archived");
+  assert.equal(first.installUrl, null);
+  assert.equal(second.status, "indexed");
+});

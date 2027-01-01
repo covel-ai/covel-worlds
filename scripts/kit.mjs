@@ -14,4 +14,3 @@ export const kitAdapter = (kind) => {
 };
 export const github = await kitModule("github");
 export const schema = await kitModule("schema");
-export const hashing = await kitModule("hash");
