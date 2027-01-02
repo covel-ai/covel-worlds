@@ -25,14 +25,15 @@ Add **`covel-world` or `covel-worlds`** to the Topics in your public repository'
 
 Repositories without valid `world.json` metadata remain visible as pending entries. Archived repositories are filterable. Removing both topics removes a community repository unless it is a migration seed. Public visibility and moderation rules always apply.
 
-> **Both worlds and their bundled plugins are test builds. Content and rules may change at any time.**
+> **These three worlds and their bundled plugins are test builds. Content and rules may change at any time.**
 
 | World | First decision | More to discover |
 | --- | --- | --- |
+| [Cloudforge Ridge -demo](worlds/cloudforge/README.md) | Spend the ten days before the winter seal cultivating, forging or winning witnesses. | Five mountain sites, three disciples, a rival hall and eight verdicts. |
 | [Windpost -demo](worlds/windpost/README.md) | Choose a plane and load mail for five peaks before a storm. | Seven letters, optional rescue flights, four illustrated destinations and eight endings. |
 | [Seven Minutes on Air -demo](worlds/aircheck/README.md) | Choose a frequency and decide whose call gets a minute of airtime. | Two shifts, eighteen call transcripts, four playable sound clues and nine sign-offs. |
 
-Both games have fixed openings and can be finished using the action buttons without a model. After installing, review each plugin under **Settings → Permissions**. Covel `0.1.0-rc1` recognizes the root plugin and runs the core game. A client with bundle support discovers three further crew plugins per world. Separate library add-ons are optional. Confirm each download and its execution permissions independently.
+All three games have fixed openings and can be finished using the action buttons without a model. After installing, review each plugin under **Settings → Permissions**. Covel `0.1.0-rc1` recognizes the root plugin and runs the core game. Clients with bundle support also discover three crew plugins each for Windpost and Seven Minutes on Air. Cloudforge Ridge needs only its root plugin. Separate library add-ons are optional. Confirm each download and its execution permissions independently.
 
 The older example worlds have been retired. Keep their files for existing saves.
 
@@ -41,5 +42,7 @@ The older example worlds have been retired. Keep their files for existing saves.
 Worlds stay in their authors' repositories. No registration PR is needed; see [CONTRIBUTING.md](CONTRIBUTING.md) for the `world.json` metadata and Topics requirements.
 
 Use Node 26 and `npm ci`. `npm run generate` produces an offline catalog from the examples; `npm run collect` queries GitHub. `npm test` checks the shared kit and world adapter, `COVEL_DIR=/path/to/covel npm run check:covel` validates every example against Covel's `cli/pack.ts check`, and `npm run build` builds the site. See [catalog operations](docs/catalog.md) for API configuration, deployment, and shared-code upgrades.
+
+Run `COVEL_DIR=/path/to/covel npm run test:showcase` to play all eight Cloudforge endings through the sandbox using the choices offered to the player. The test uses an isolated profile and the demo model.
 
 The worlds and plugins directories consume the same versioned catalog kit, UI, and service protocols. [Shared specification](vendor/catalog-kit/SPEC.md) · [World authoring skill](.agents/skills/create-world/SKILL.md).

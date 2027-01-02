@@ -41,8 +41,8 @@ test("official local worlds come from world.json manifests with installer fields
   const catalog = await collectLocal(config);
   assert.equal(catalog.mode, "local");
   assert.equal(catalog.generatedAt, null);
-  assert.equal(catalog.stats.packages, 2);
-  assert.deepEqual(catalog.entries.map((e) => e.id).sort(), ["aircheck", "windpost"]);
+  assert.equal(catalog.stats.packages, 3);
+  assert.deepEqual(catalog.entries.map((e) => e.id).sort(), ["aircheck", "cloudforge", "windpost"]);
   assert.equal(catalog.stats.repositories, 1);
   for (const entry of catalog.entries) {
     assert.equal(entry.status, "indexed");

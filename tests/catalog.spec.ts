@@ -38,7 +38,7 @@ async function routeSite(page: Page, folder = "dist") {
 test("worlds use the shared local UI: translated search, source tabs, details and themes", async ({ page }) => {
   const failures = await routeSite(page);
   await page.goto("https://covel.test/covel-worlds/");
-  await expect(page.locator(".package-row")).toHaveCount(2);
+  await expect(page.locator(".package-row")).toHaveCount(3);
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
   await expect(page.getByText("Local preview", { exact: true })).toBeVisible();
@@ -58,8 +58,10 @@ test("worlds use the shared local UI: translated search, source tabs, details an
   await expect(page.getByText("No matching packages", { exact: true })).toBeVisible();
   await page.getByRole("tab", { name: "All sources", exact: true }).click();
   const search = page.getByRole("textbox", { name: /Search by/ });
+  await search.fill("云炉峰");
+  await expect(page.locator(".package-name button")).toHaveText(["Cloudforge Ridge -demo"]);
   await search.fill("风暴");
-  await expect(page.locator(".package-row")).toHaveCount(1);
+  await expect(page.locator(".package-name button")).toHaveText(["Windpost -demo"]);
   await expect(page).toHaveURL(/q=/);
   await page.getByRole("button", { name: "切换为中文", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
@@ -87,7 +89,7 @@ for (const width of [390, 768, 1440]) {
     const failures = await routeSite(page);
     await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
     await page.goto("https://covel.test/covel-worlds/");
-    await expect(page.locator(".package-row")).toHaveCount(2);
+    await expect(page.locator(".package-row")).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(await page.locator("h1").evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeLessThanOrEqual(32);
     if (width === 390) {
