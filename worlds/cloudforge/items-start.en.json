@@ -1,0 +1,32 @@
+[
+  {
+    "id": "stone",
+    "name": "Spirit Stone",
+    "count": 3,
+    "droppable": false,
+    "about": "Mountain currency for Mistfoot Market trades, alchemy, village debts and guild brokerage."
+  },
+  {
+    "id": "iron",
+    "name": "Cloud Iron",
+    "count": 1,
+    "price": 2,
+    "about": "Cold alpine ore forged into spirit blades and mirrors at Cloudforge Hearth, or sold at Mistfoot Market."
+  },
+  {
+    "id": "lotus",
+    "name": "Mist Lotus",
+    "count": 1,
+    "price": 2,
+    "about": "Pale ridge blossom used to mend the Mist Ward, brew Nine-Dew Pills, forge mirrors or trade."
+  },
+  {
+    "id": "iron_blade",
+    "name": "Apprentice Iron Blade",
+    "count": 1,
+    "slot": "weapon",
+    "equipped": true,
+    "droppable": false,
+    "about": "Plain mountain-tempered steel (+1 combat power). Replace by forging a spirit blade at the Hearth."
+  }
+]

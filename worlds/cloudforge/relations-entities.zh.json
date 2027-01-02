@@ -1,0 +1,50 @@
+[
+  {
+    "id": "master",
+    "name": "代炉主",
+    "kind": "person",
+    "about": "本季开雾十日中执掌云炉宗炉印的代炉主。"
+  },
+  {
+    "id": "shen-yan",
+    "name": "沈砚",
+    "kind": "person",
+    "about": "守在云炉主殿的大师兄。"
+  },
+  {
+    "id": "su-qinghe",
+    "name": "苏清禾",
+    "kind": "person",
+    "about": "镇守断云崖护山阵的二师姐。"
+  },
+  {
+    "id": "lin-qiu",
+    "name": "林秋",
+    "kind": "person",
+    "about": "巡看寒脉幽涧的小师弟。"
+  },
+  {
+    "id": "gu-xuan",
+    "name": "顾玄",
+    "kind": "person",
+    "about": "雾麓坊市玉算商盟执事。"
+  },
+  {
+    "id": "yan-mo",
+    "name": "严墨长老",
+    "kind": "person",
+    "about": "赤崖堂执炉长老。"
+  },
+  {
+    "id": "cloudforge",
+    "name": "云炉宗",
+    "kind": "faction",
+    "about": "立于云炉峰上的高山炼器小宗。"
+  },
+  {
+    "id": "cindercliff",
+    "name": "赤崖堂",
+    "kind": "faction",
+    "about": "隔涧施压、递交三峰试炉令的强邻炼器大堂。"
+  }
+]

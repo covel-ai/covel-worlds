@@ -1,0 +1,45 @@
+[
+  {
+    "from": "shen-yan",
+    "to": "cloudforge",
+    "label": "Senior smith",
+    "attitude": "ally",
+    "mutual": true
+  },
+  {
+    "from": "su-qinghe",
+    "to": "cloudforge",
+    "label": "Ward scribe",
+    "attitude": "ally",
+    "mutual": true
+  },
+  {
+    "from": "lin-qiu",
+    "to": "cloudforge",
+    "label": "Gorge scout",
+    "attitude": "friendly",
+    "mutual": true
+  },
+  {
+    "from": "yan-mo",
+    "to": "cindercliff",
+    "label": "Furnace elder",
+    "attitude": "ally",
+    "mutual": true
+  },
+  {
+    "from": "cloudforge",
+    "to": "cindercliff",
+    "label": "Audit dispute",
+    "attitude": "hostile",
+    "mutual": true,
+    "note": "Tri-Peak Furnace Audit filed for Winter Seal (after Day 10)"
+  },
+  {
+    "from": "gu-xuan",
+    "to": "cloudforge",
+    "label": "Neutral broker",
+    "attitude": "neutral",
+    "mutual": true
+  }
+]

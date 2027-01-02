@@ -1,0 +1,143 @@
+{
+  "version": "1.0.1-demo",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "fantasy",
+    "xianxia",
+    "cultivation",
+    "strategy",
+    "management",
+    "offline",
+    "demo"
+  ],
+  "title": {
+    "en": "Cloudforge Ridge -demo",
+    "zh": "云炉峰 -demo"
+  },
+  "summary": {
+    "en": "Test build. Content and rules may change at any time. Ten mist-cleared days before winter seals the ridge. Kindle your sect's mountain forge, guide three disciples, break through to Golden Core or out-witness a rival hall at the Tri-Peak Crucible.",
+    "zh": "测试版，内容和玩法随时可能更改。封山罡风降临前只剩十个开雾日。重燃云炉地脉，照拂三位弟子，炼器破境、周旋坊市与寒涧，在三峰试炉中决定云炉宗的去留。"
+  },
+  "cover": "cover.webp",
+  "theme": "ink-mist",
+  "themeSettings": {
+    "proseIndent": true,
+    "inkTone": "teal",
+    "marginalia": true
+  },
+  "main": "official.narrator",
+  "plugins": [
+    "official.narrator",
+    "cloudforge.hearth",
+    "official.plot",
+    "official.time",
+    "official.items",
+    "official.scene",
+    "official.relations",
+    "official.lore"
+  ],
+  "settings": {
+    "official.narrator": {
+      "world": {
+        "file": {
+          "en": "world.en.md",
+          "zh": "world.zh.md"
+        }
+      },
+      "openings": [
+        {
+          "id": "start",
+          "text": {
+            "file": {
+              "en": "opening.en.md",
+              "zh": "opening.zh.md"
+            }
+          }
+        }
+      ]
+    },
+    "official.time": {
+      "clock": {
+        "file": {
+          "en": "time-clock.en.json",
+          "zh": "time-clock.zh.json"
+        }
+      }
+    },
+    "official.items": {
+      "start": {
+        "file": {
+          "en": "items-start.en.json",
+          "zh": "items-start.zh.json"
+        }
+      },
+      "shop": {
+        "file": {
+          "en": "items-shop.en.json",
+          "zh": "items-shop.zh.json"
+        }
+      },
+      "currency": {
+        "item": "stone"
+      },
+      "shopPlaces": [
+        "market"
+      ]
+    },
+    "official.scene": {
+      "places": {
+        "file": {
+          "en": "scene-places.en.json",
+          "zh": "scene-places.zh.json"
+        }
+      },
+      "cast": {
+        "file": {
+          "en": "scene-cast.en.json",
+          "zh": "scene-cast.zh.json"
+        }
+      },
+      "start": {
+        "place": "hearth",
+        "present": [
+          "shen-yan"
+        ]
+      }
+    },
+    "official.relations": {
+      "entities": {
+        "file": {
+          "en": "relations-entities.en.json",
+          "zh": "relations-entities.zh.json"
+        }
+      },
+      "relations": {
+        "file": {
+          "en": "relations-relations.en.json",
+          "zh": "relations-relations.zh.json"
+        }
+      }
+    },
+    "official.lore": {
+      "entries": {
+        "file": {
+          "en": "lore-entries.en.json",
+          "zh": "lore-entries.zh.json"
+        }
+      }
+    },
+    "official.plot": {
+      "points": {
+        "file": {
+          "en": "plot-points.en.json",
+          "zh": "plot-points.zh.json"
+        }
+      }
+    }
+  }
+}

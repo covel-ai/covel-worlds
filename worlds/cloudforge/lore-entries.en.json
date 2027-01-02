@@ -1,0 +1,146 @@
+[
+  {
+    "id": "lore-hearth",
+    "name": "Cloudforge Hearth",
+    "keys": [
+      "Cloudforge Hearth",
+      "Hearth",
+      "furnace"
+    ],
+    "category": "place",
+    "about": "The sect's ancestral basalt crucible fed by a deep alpine vein.",
+    "text": "Cloudforge Hearth tempers cold mountain iron in mist-cooled fire. High hearth heat unlocks spirit blades and mirrors; Shen Yan tends the bellows here."
+  },
+  {
+    "id": "lore-terrace",
+    "name": "Cloudbreak Terrace",
+    "keys": [
+      "Cloudbreak Terrace",
+      "Terrace",
+      "Mist Ward"
+    ],
+    "category": "place",
+    "about": "A high spur above the cloud sea for Qi refinement, breakthroughs and ward arrays.",
+    "text": "Cloudbreak Terrace gathers thin, pure mountain Qi ideal for breaking through to Golden Core. Mending its Mist Ward blinds rival surveyors below."
+  },
+  {
+    "id": "lore-gorge",
+    "name": "Cold-Vein Gorge",
+    "keys": [
+      "Cold-Vein Gorge",
+      "Gorge",
+      "Cloud Iron",
+      "Mist Lotus"
+    ],
+    "category": "place",
+    "about": "Wet iron canyon supplying Cloud Iron ore and Mist Lotuses.",
+    "text": "Cold-Vein Gorge feeds both the Hearth and the Terrace. Without protective armor or Lin Qiu's steadfast guidance, mining its icy seams drains vitality."
+  },
+  {
+    "id": "lore-market",
+    "name": "Mistfoot Market",
+    "keys": [
+      "Mistfoot Market",
+      "Market",
+      "Star-Sand",
+      "Guild"
+    ],
+    "category": "place",
+    "about": "Seasonal fog-line bazaar run by the Jade-Abacus Guild.",
+    "text": "Mistfoot Market trades Spirit Coal, Nine-Dew Pills, Frost-Scale Vests and rare Star-Sand. When Cindercliff's pressure rises, Star-Sand and Guild brokerage grow costlier."
+  },
+  {
+    "id": "lore-watch",
+    "name": "Cindercliff Watch",
+    "keys": [
+      "Cindercliff Watch",
+      "Boundary Pavilion",
+      "Han Lie"
+    ],
+    "category": "place",
+    "about": "Bridgehead pavilion facing Cindercliff Hall across the chasm.",
+    "text": "Cindercliff Watch is the bridgehead pavilion where Elder Yan Mo holds parley and tests neighboring masters. A Furnace Master may parley, duel Chief Forgemaster Han Lie, or yield the mountain here."
+  },
+  {
+    "id": "shen-yan",
+    "name": "Shen Yan",
+    "keys": [
+      "Shen Yan"
+    ],
+    "category": "person",
+    "person": true,
+    "about": "Senior disciple and steadfast keeper of the Hearth bellows.",
+    "text": "Shen Yan speaks in hammer rhythms and coal temperatures. When steadfast, he saves Hearth Heat on every craft and seconds the master in the Crucible Trial."
+  },
+  {
+    "id": "su-qinghe",
+    "name": "Su Qinghe",
+    "keys": [
+      "Su Qinghe"
+    ],
+    "category": "person",
+    "person": true,
+    "about": "Second disciple, mist-array scribe and apothecary.",
+    "text": "Su Qinghe guards Cloudbreak Terrace despite lingering meridian frost. Once the Mist Ward is mended, her array speeds Qi refinement and strengthens breakthroughs."
+  },
+  {
+    "id": "lin-qiu",
+    "name": "Lin Qiu",
+    "keys": [
+      "Lin Qiu"
+    ],
+    "category": "person",
+    "person": true,
+    "about": "Junior disciple, gorge scout and herbalist.",
+    "text": "Lin Qiu knows every goat track through Cold-Vein Gorge. His home village owes three Spirit Stones in winter grain debt, which rival brokers have begun to leverage."
+  },
+  {
+    "id": "gu-xuan",
+    "name": "Gu Xuan",
+    "keys": [
+      "Gu Xuan"
+    ],
+    "category": "person",
+    "person": true,
+    "about": "Jade-Abacus broker of Mistfoot Market.",
+    "text": "Gu Xuan respects clean accounts and verifiable deeds. A formal Guild Charter brings his neutral testimony to the Tri-Peak Crucible Audit."
+  },
+  {
+    "id": "yan-mo",
+    "name": "Elder Yan Mo",
+    "keys": [
+      "Elder Yan Mo",
+      "Cindercliff Hall"
+    ],
+    "category": "person",
+    "person": true,
+    "about": "Furnace Elder of Cindercliff Hall pressing the Tri-Peak Audit.",
+    "text": "Elder Yan Mo invokes the nine-year Tri-Peak Furnace Audit whenever a neighboring vein changes masters, often fielding Chief Forgemaster Han Lie to test challengers at the bridgehead."
+  },
+  {
+    "id": "lore-mist-opening",
+    "name": "The Mist-Opening Season",
+    "keys": [
+      "Mist-Opening",
+      "Sealing Gale",
+      "Winter Seal"
+    ],
+    "category": "legend",
+    "always": true,
+    "about": "Ten clear days every nine years when mountain passes open before winter.",
+    "text": "For ten days the white cloud wall around Cloudforge Ridge parts, allowing ore hauling, bazaar trade and formal inter-sect audits before the Sealing Gale locks the ridge."
+  },
+  {
+    "id": "lore-tri-peak-audit",
+    "name": "Tri-Peak Furnace Audit",
+    "keys": [
+      "Tri-Peak",
+      "Audit",
+      "Crucible"
+    ],
+    "category": "legend",
+    "always": true,
+    "about": "Ancient mountain custom deciding whether a successor keeps a spirit vein.",
+    "text": "Under the Tri-Peak custom, a rival hall may test a new Furnace Master by blade and Dao fire, or submit to mountain law and witnessed charters before the Sealing Gale falls."
+  }
+]

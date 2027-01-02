@@ -1,0 +1,45 @@
+[
+  {
+    "from": "shen-yan",
+    "to": "cloudforge",
+    "label": "司炉大师兄",
+    "attitude": "ally",
+    "mutual": true
+  },
+  {
+    "from": "su-qinghe",
+    "to": "cloudforge",
+    "label": "护阵二师姐",
+    "attitude": "ally",
+    "mutual": true
+  },
+  {
+    "from": "lin-qiu",
+    "to": "cloudforge",
+    "label": "寒涧小师弟",
+    "attitude": "friendly",
+    "mutual": true
+  },
+  {
+    "from": "yan-mo",
+    "to": "cindercliff",
+    "label": "执炉长老",
+    "attitude": "ally",
+    "mutual": true
+  },
+  {
+    "from": "cloudforge",
+    "to": "cindercliff",
+    "label": "试炉争锋",
+    "attitude": "hostile",
+    "mutual": true,
+    "note": "赤崖堂已递三峰试炉令，定于开雾十日满、封山日开炉"
+  },
+  {
+    "from": "gu-xuan",
+    "to": "cloudforge",
+    "label": "中立商盟",
+    "attitude": "neutral",
+    "mutual": true
+  }
+]

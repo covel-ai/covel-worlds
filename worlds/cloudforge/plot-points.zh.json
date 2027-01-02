@@ -1,0 +1,95 @@
+[
+  {
+    "id": "first-forge",
+    "if": {
+      "sectForged": {
+        "min": 1
+      }
+    },
+    "quest": "开雾十日",
+    "goal": "在云炉主殿锻出第一件灵器",
+    "giver": "沈砚",
+    "stage": "开炉试锋",
+    "reward": "灵炭一块",
+    "rewards": [
+      {
+        "item": "coal",
+        "count": 1
+      }
+    ],
+    "deadline": {
+      "if": {
+        "elapsed": {
+          "min": 10
+        }
+      },
+      "label": "封山前"
+    }
+  },
+  {
+    "id": "disciple-oath",
+    "if": {
+      "sectBonds": {
+        "min": 2
+      }
+    },
+    "quest": "山门三柱",
+    "goal": "赢得至少两位弟子的炉火同心",
+    "giver": "苏清禾",
+    "stage": "同心守峰",
+    "deadline": {
+      "if": {
+        "elapsed": {
+          "min": 10
+        }
+      },
+      "label": "封山前"
+    }
+  },
+  {
+    "id": "golden-core",
+    "if": {
+      "sectRealm": {
+        "min": 2
+      }
+    },
+    "quest": "破雾结丹",
+    "goal": "在断云崖破境迈入金丹初成",
+    "giver": "苏清禾",
+    "stage": "金丹初成",
+    "deadline": {
+      "if": {
+        "elapsed": {
+          "min": 10
+        }
+      },
+      "label": "封山前"
+    }
+  },
+  {
+    "id": "cinder-vein",
+    "if": {
+      "sectParley": {
+        "min": 1
+      }
+    },
+    "tell": "亭前议事时，你从赤崖堂随行试炉铜鼎的细密裂纹里看破隐情：赤崖堂地底火脉正在枯燥过热、屡毁坩埚，他们急需云炉峰的寒雾润脉才能稳住炼器成色。只要手里筹码足够，三峰试炉时便可提出平等的「双炉合契」。"
+  },
+  {
+    "id": "tri-peak-verdict",
+    "if": {
+      "sectEnded": {
+        "min": 1
+      }
+    },
+    "cancels": [
+      "first-forge",
+      "disciple-oath",
+      "golden-core"
+    ],
+    "quest": "三峰试炉令",
+    "goal": "了结赤崖堂的并脉之争，定下云炉宗去留",
+    "giver": "严墨长老",
+    "stage": "三峰定鼎"
+  }
+]

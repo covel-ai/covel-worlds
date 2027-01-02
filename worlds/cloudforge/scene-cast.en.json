@@ -1,0 +1,27 @@
+[
+  {
+    "id": "shen-yan",
+    "name": "Shen Yan",
+    "about": "Cloudforge's senior disciple and hearth keeper. Calloused hands, steady hammer stroke, fiercely devoted to keeping the ancestral vein alight."
+  },
+  {
+    "id": "su-qinghe",
+    "name": "Su Qinghe",
+    "about": "Second disciple and mist-array scribe. Quiet and exact, bearing frost-burn in her meridians from holding the ridge wards alone."
+  },
+  {
+    "id": "lin-qiu",
+    "name": "Lin Qiu",
+    "about": "Junior disciple, gorge scout and herb gatherer. Quick-footed and loyal, quietly weighed down by his home village's winter grain debt."
+  },
+  {
+    "id": "gu-xuan",
+    "name": "Gu Xuan",
+    "about": "Jade-Abacus broker of Mistfoot Market. Measures every promise in fair weight, clean silver and signed witnesses."
+  },
+  {
+    "id": "yan-mo",
+    "name": "Elder Yan Mo",
+    "about": "Stern forging elder of Cindercliff Hall who filed the Tri-Peak Furnace Audit to bring Cloudforge's vein under his banner."
+  }
+]

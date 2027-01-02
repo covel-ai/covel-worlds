@@ -1,0 +1,21 @@
+{
+  "era": "Cloudforge Calendar",
+  "year": 9,
+  "month": 1,
+  "day": 1,
+  "months": [
+    {
+      "name": "Mist-Opening",
+      "days": 10
+    },
+    {
+      "name": "Winter Seal",
+      "days": 30
+    }
+  ],
+  "parts": [
+    "Daywatch"
+  ],
+  "turnsPerPart": 6,
+  "rule": "Each major sect action advances one day. Traveling between ridge sites and quick market trades take no time. Free conversation advances a day after six exchanges."
+}

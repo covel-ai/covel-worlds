@@ -1,0 +1,27 @@
+[
+  {
+    "id": "hearth",
+    "name": "Cloudforge Hearth",
+    "about": "An ancient basalt crucible suspended above a thermal mountain vent. Cold mist drifts beneath the stone eaves while bellows steady the ember core."
+  },
+  {
+    "id": "terrace",
+    "name": "Cloudbreak Terrace",
+    "about": "A wind-scoured stone ledge above the cloud ceiling where ridge Qi gathers in pale silver frost and ward lanterns hum against the gale."
+  },
+  {
+    "id": "gorge",
+    "name": "Cold-Vein Gorge",
+    "about": "A steep canyon of black Cloud-Iron seams and mist-fed silver lotuses, hemmed by boundary stones that rival scouts have begun to encroach upon."
+  },
+  {
+    "id": "market",
+    "name": "Mistfoot Market",
+    "about": "A terraced bazaar along the lower fog line where alpine brokers weigh Spirit Stones, trade rare Star-Sand, and witness mountain covenants."
+  },
+  {
+    "id": "watch",
+    "name": "Cindercliff Watch",
+    "about": "A stone pavilion anchored to the iron suspension bridge spanning the chasm toward Cindercliff Hall, hung with red audit banners."
+  }
+]

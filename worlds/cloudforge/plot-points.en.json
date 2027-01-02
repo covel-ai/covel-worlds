@@ -1,0 +1,95 @@
+[
+  {
+    "id": "first-forge",
+    "if": {
+      "sectForged": {
+        "min": 1
+      }
+    },
+    "quest": "The Mist-Opening Season",
+    "goal": "Forge your first spirit artifact at Cloudforge Hearth",
+    "giver": "Shen Yan",
+    "stage": "Kindled Steel",
+    "reward": "One Spirit Coal",
+    "rewards": [
+      {
+        "item": "coal",
+        "count": 1
+      }
+    ],
+    "deadline": {
+      "if": {
+        "elapsed": {
+          "min": 10
+        }
+      },
+      "label": "Before Winter Seal"
+    }
+  },
+  {
+    "id": "disciple-oath",
+    "if": {
+      "sectBonds": {
+        "min": 2
+      }
+    },
+    "quest": "Three Pillars of the Ridge",
+    "goal": "Earn the steadfast trust of at least two disciples",
+    "giver": "Su Qinghe",
+    "stage": "Steadfast Hearth",
+    "deadline": {
+      "if": {
+        "elapsed": {
+          "min": 10
+        }
+      },
+      "label": "Before Winter Seal"
+    }
+  },
+  {
+    "id": "golden-core",
+    "if": {
+      "sectRealm": {
+        "min": 2
+      }
+    },
+    "quest": "Ascend the Mist",
+    "goal": "Break through to Golden Core at Cloudbreak Terrace",
+    "giver": "Su Qinghe",
+    "stage": "Golden Core",
+    "deadline": {
+      "if": {
+        "elapsed": {
+          "min": 10
+        }
+      },
+      "label": "Before Winter Seal"
+    }
+  },
+  {
+    "id": "cinder-vein",
+    "if": {
+      "sectParley": {
+        "min": 1
+      }
+    },
+    "tell": "During the bridgehead parley, you spotted hairline heat-cracks across Cindercliff's bronze trial crucible: their own subterranean fire-vein is scorching dry. They need Cloudforge's cool mist-vein to temper their steel, opening a path to an equal Twin-Furnace Compact if you hold sufficient leverage."
+  },
+  {
+    "id": "tri-peak-verdict",
+    "if": {
+      "sectEnded": {
+        "min": 1
+      }
+    },
+    "cancels": [
+      "first-forge",
+      "disciple-oath",
+      "golden-core"
+    ],
+    "quest": "The Tri-Peak Furnace Audit",
+    "goal": "Settle Cindercliff Hall's claim and decide Cloudforge's fate",
+    "giver": "Elder Yan Mo",
+    "stage": "Verdict of the Peaks"
+  }
+]

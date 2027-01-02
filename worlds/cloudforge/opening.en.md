@@ -1,0 +1,5 @@
+Thin silver mist peels back from Cloudforge Ridge for the first time in nine winters. Below the basalt hearth, the earth-vein sighs through cold ash. On the anvil rests a red-waxed writ from Cindercliff Hall: when the ten Mist-Opening days close into Winter Seal, Elder Yan Mo will convene the Tri-Peak Furnace Audit to claim this mountain vein.
+
+Senior disciple Shen Yan sets a heavy coal shovel beside the bellows and meets your eyes. “Master left the seal in your hand, not theirs. Su Qinghe is holding the ridge array alone on Cloudbreak Terrace, and Lin Qiu says Cindercliff scouts are already eyeing Cold-Vein Gorge. Give us our opening decree—what do we spend our first breath on?”
+
+Choose an opening decree. Travel and quick trades take no time. Major actions such as stoking the furnace or mending the ward take one day. You can call the Audit at the Hearth from Day 8. After Day 10 or at Pressure 8 you can no longer defer it. For a peaceful route, seek a Guild Charter or parley at the Watch. The verdict settles the fate of the ridge, and you can keep talking afterwards.

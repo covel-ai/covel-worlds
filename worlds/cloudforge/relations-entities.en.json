@@ -1,0 +1,50 @@
+[
+  {
+    "id": "master",
+    "name": "Acting Furnace Master",
+    "kind": "person",
+    "about": "Steward of Cloudforge Sect for this nine-year Mist-Opening season."
+  },
+  {
+    "id": "shen-yan",
+    "name": "Shen Yan",
+    "kind": "person",
+    "about": "Senior disciple guarding Cloudforge Hearth."
+  },
+  {
+    "id": "su-qinghe",
+    "name": "Su Qinghe",
+    "kind": "person",
+    "about": "Second disciple tending the wards on Cloudbreak Terrace."
+  },
+  {
+    "id": "lin-qiu",
+    "name": "Lin Qiu",
+    "kind": "person",
+    "about": "Junior disciple scouting Cold-Vein Gorge."
+  },
+  {
+    "id": "gu-xuan",
+    "name": "Gu Xuan",
+    "kind": "person",
+    "about": "Broker of the Mistfoot Market guild."
+  },
+  {
+    "id": "yan-mo",
+    "name": "Elder Yan Mo",
+    "kind": "person",
+    "about": "Furnace Elder of Cindercliff Hall."
+  },
+  {
+    "id": "cloudforge",
+    "name": "Cloudforge Sect",
+    "kind": "faction",
+    "about": "Small alpine forging sect on Cloudforge Ridge."
+  },
+  {
+    "id": "cindercliff",
+    "name": "Cindercliff Hall",
+    "kind": "faction",
+    "about": "Rival forging sect across the chasm pressing the Tri-Peak Audit."
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "id": "cloudforge.hearth",
+  "version": "1.0.1-demo",
+  "covel": ">=0.1.0-0",
+  "license": "MIT",
+  "author": {
+    "name": "Covel Contributors",
+    "url": "https://github.com/covel-ai"
+  },
+  "tags": [
+    "gameplay",
+    "cloudforge",
+    "demo"
+  ],
+  "title": {
+    "en": "Cloudforge Hearth -demo",
+    "zh": "云炉执事台 -demo"
+  },
+  "summary": {
+    "en": "Test build. Features may change at any time. Seal an opening decree, travel five mountain sites, stoke the earth-vein hearth, forge spirit gear, refine Qi, broker trade and resolve the Tri-Peak Crucible Audit.",
+    "zh": "测试版，功能随时可能更改。颁下开山定策，往返云炉五境，司炉炼器、吐纳破境、坊市易物并裁决三峰试炉结局。"
+  },
+  "category": "gameplay",
+  "uses": [
+    "activity@1",
+    "items@1",
+    "time@1",
+    "scene@1",
+    "relations@1",
+    "changes@1"
+  ]
+}

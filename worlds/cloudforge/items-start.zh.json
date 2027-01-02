@@ -1,0 +1,32 @@
+[
+  {
+    "id": "stone",
+    "name": "灵石",
+    "count": 3,
+    "droppable": false,
+    "about": "山间通货，可用于雾麓坊市易物、炼丹、偿还村债或结立商盟公证。"
+  },
+  {
+    "id": "iron",
+    "name": "云铁矿",
+    "count": 1,
+    "price": 2,
+    "about": "寒脉所产冷铁，可在云炉主殿锻造灵器，或在雾麓坊市售出换灵石。"
+  },
+  {
+    "id": "lotus",
+    "name": "雾莲",
+    "count": 1,
+    "price": 2,
+    "about": "寒涧所生灵莲，可用于修补护山云阵、炼制九露丹、锻镜或售出。"
+  },
+  {
+    "id": "iron_blade",
+    "name": "弟子铁剑",
+    "count": 1,
+    "slot": "weapon",
+    "equipped": true,
+    "droppable": false,
+    "about": "山门旧铁剑（战力 +1），在云炉主殿锻出灵剑后即可替换。"
+  }
+]

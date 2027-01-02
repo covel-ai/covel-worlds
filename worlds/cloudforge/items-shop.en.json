@@ -1,0 +1,21 @@
+[
+  {
+    "id": "coal",
+    "name": "Spirit Coal",
+    "price": 2,
+    "about": "Dense pine-vein coal. Feed it at Cloudforge Hearth for +2 Hearth Heat without spending a day."
+  },
+  {
+    "id": "dew_pill",
+    "name": "Nine-Dew Pill",
+    "price": 4,
+    "about": "Take through the Hearth panel for +2 Vitality in no time, or let it steady a Golden Core breakthrough (+2 readiness)."
+  },
+  {
+    "id": "frost_vest",
+    "name": "Frost-Scale Vest",
+    "slot": "armor",
+    "price": 5,
+    "about": "Layered ridge armor (+2 combat power). Prevents vitality strain while mining Cold-Vein Gorge."
+  }
+]
